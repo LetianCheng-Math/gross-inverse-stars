@@ -1,0 +1,1031 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathptmx,tgtermes}
+\usepackage[margin=26mm,top=25mm,bottom=29mm]{geometry}
+\usepackage{microtype,xcolor,tikz}
+\definecolor{ink}{HTML}{122E46}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{muted}{HTML}{465F74}
+\definecolor{brick}{HTML}{983F27}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The inverse problem for Gross's star theorem},pdfauthor={Letian Cheng},pdfsubject={Prescribing regular continuation of inverse germs of entire functions}}
+\pagestyle{empty}
+\linespread{1.13}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[2]{\par\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+\noindent{\large\bfseries\color{ink}#1\quad #2}\par\nobreak\smallskip}
+\newcommand{\hd}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\qmark}{\unskip\nobreak\hfill$\square$}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dc}{\,d}
+\newcommand{\Om}{\Omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.45em\hangafter=1\makebox[2.45em][l]{\textbf{\color{teal}#1}}#2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\begin{center}
+{\small\bfseries\color{teal} COMPLEX ANALYSIS\qquad / \qquad RESEARCH DRAFT\par}
+\vspace{7pt}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}The inverse problem for Gross's star theorem\par}
+\vspace{7pt}
+{\large Letian Cheng\par}
+\vspace{2pt}
+{\small\color{muted}20 December 2026\par}
+\end{center}
+\noindent{\color{teal}\rule{\linewidth}{0.65pt}}
+\par\noindent
+\textbf{Abstract.}
+Every null $F_\sigma$ subset of the circle is exactly the exceptional set of a regular
+inverse germ of an entire function without critical points. This settles the plane case of the inverse problem raised by Kuramochi. We also give a necessary and sufficient
+condition for the entire radial continuation domain. It shows that every inverse star
+on a parabolic Riemann surface occurs already for a locally univalent entire function.
+One entire function can realise countably many such stars simultaneously at selected inverse germs. Any positive lower semicontinuous radius function infinite almost everywhere can be realised
+after shortening it on a countable set of directions. The proof constructs a parabolic
+surface by attaching half-planes with controlled Dirichlet energy.
+
+\medskip
+\sect{1}{The inverse problem}
+Let $f$ be a nonconstant meromorphic function on a Riemann surface $S$.
+Fix a regular inverse germ $\psi$ over a finite value, translated to $0$.
+For $\xi\in\T=\partial\D$ let $R(\xi)$ be the supremum of the radii up to which
+$\psi$ continues by regular inverse elements on the ray $r\xi$. Write
+\[
+ \Om=\{r\xi:\xi\in\T,\ 0\le r<R(\xi)\},\qquad
+ E=\{\xi:R(\xi)<\infty\}.
+\]
+Local inverse charts along a compact lift of a segment also lift nearby segments,
+by a finite subdivision. Thus $R$ is positive and lower semicontinuous. Uniqueness on the overlapping segments shows that the radial
+lifts define a holomorphic map $\psi:\Om\to S$, injective since $f\circ\psi$ is
+the identity. We call $\Om$ the \emph{inverse star}. The set $E$ is $F_\sigma$,
+being the union of the closed sets $\{R\le n\}$.
+
+For $S=\C$, Gross [1] proved that $E$ has arclength zero.
+Kuramochi [2, p.~85] asked whether a stronger restriction holds in the plane.
+Here is the exact converse.
+
+\hd{Theorem A.}
+A subset of $\T$ is the exceptional set of an inverse germ of a meromorphic function
+in the plane if and only if it is a null $F_\sigma$. In the converse one can take
+$f$ entire with $f(0)=0$, $f'(0)=1$ and $f'$ nowhere zero. On every exceptional
+ray the inverse tends to infinity at its first obstruction.
+
+For nonempty $E$ such an $f$ is necessarily transcendental, since a polynomial with zero-free derivative is affine. For $E=\varnothing$
+the identity works. All normalisations in this paper use affine changes of the
+source, which preserve the star.
+
+
+\newpage
+\sect{2}{A criterion for the full star}
+Fix a proper domain $\Om\subsetneq\C$ containing $0$ and star-shaped about $0$.
+Choose a Riemann map $\ph:\D\to\Om$ fixing $0$. Call $\zeta\in\T$ a
+\emph{side point} if $\ph$ extends conformally across a neighbourhood of $\zeta$
+and sends the corresponding boundary arc into a ray from $0$. Put
+\[
+             K(\Om)=\T\setminus\{\text{side points}\}.
+\]
+This is a compact set in the parameter circle. Each continued boundary arc maps to $\partial\Om$ by injectivity in $\D$, hence avoids $0$. Its definition is unchanged up to
+rotation. It is nonempty, since a conformal map taking the whole boundary locally
+into rays would have constant argument there and map the disc into a line.
+The exceptional directions $E$ lie in a different circle, in the value plane.
+
+We call a compact set \emph{polar} if it has logarithmic capacity zero.
+We use the Dirichlet definition of parabolicity for an open Riemann surface.
+For every compact subset there are smooth compactly supported cutoffs equal
+to one on it with arbitrarily small Dirichlet integral $\int|\nabla v|^2$.
+This conformally invariant condition holds on $\C$ by logarithmic cutoffs.
+
+\hd{Theorem B.}
+The following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(i)] $\Om$ is the inverse star of a meromorphic function on a parabolic
+open Riemann surface.
+\item[(ii)] $K(\Om)$ is polar.
+\item[(iii)] $\Om$ is the inverse star of a locally univalent entire function.
+\end{enumerate}
+The condition detects the whole radius function. For example, if all the finite
+radii are one, then the closed exceptional set must be polar and every such set
+works. Dropping this restriction on the radii gives Theorem A.
+
+\hd{Theorem C.}
+Let $R:\T\to(0,\infty]$ be lower semicontinuous and infinite almost everywhere.
+Given any dense set $D_0\subset\{R=\infty\}$, there are a countable set
+$D_*\subset D_0$ and a locally univalent entire function with inverse radius
+$\widetilde R$ such that
+\[
+         \widetilde R=R \text{ on }\T\setminus D_*,
+         \qquad \widetilde R<R \text{ on }D_* .
+\]
+In particular, for any compact null set $F$, we can force escape at radius one
+on \emph{all} of $F$ with at most countably many other exceptional rays.
+
+\hd{Previous work.}
+Kuramochi [2] obtained separated unions of closed null sets on planar surfaces
+with null boundary. Nagasaka [3] obtained arbitrary null $F_\sigma$ sets on
+infinitely connected surfaces without a Green function, as reviewed in [4].
+Nadi [4] constructed entire examples containing an exceptional compact set of
+positive logarithmic capacity and positive $s$-dimensional Hausdorff measure for
+any given $0<s<1$. Ferudun [5] treated gauges close to length. Eremenko [6] credits the dimension-one result to Nadi. The present question concerns exact prescription. Sections 8--10 give a direct construction, independent of earlier realisation results. Theorem D in Section 13 treats countably many prescribed inverse germs.
+
+
+\newpage
+\sect{3}{Access from the disc}
+We give a short way to pass from finite Dirichlet integral to the boundary.
+For a compact $K\subset\T$ of positive capacity there is a probability $\mu$
+on $K$ with
+\[
+                 I(\mu)=\iint\log\frac4{|\zeta-\eta|}
+                     \dc\mu(\zeta)\dc\mu(\eta)<\infty .
+\]
+This is the energy definition of positive logarithmic capacity. In particular
+$\mu$ has no atoms.
+
+\hd{Lemma 1 (chords).}
+For a countable family of nonnegative $L^2(\D)$ densities, for
+$\mu$-almost every $\zeta$ and area-almost every $a\in\frac12\D$, the segment
+$[a,\zeta)$ has finite length for each density.
+
+\hd{Proof.}
+For one density $\rho$ we have, in polar coordinates about $\zeta$,
+\[
+ \int_{\frac12\D}\int_{[a,\zeta)}\rho\,|dz|\dc A(a)
+       \le 2\int_\D \frac{\rho(z)}{|z-\zeta|}\dc A(z).
+\]
+Indeed, for any intermediate point, the remaining integral in the radial
+variable of $a$ is at most $\int_0^2 r\dc r$. The function
+$P(z)=\int |z-\zeta|^{-1}\dc\mu(\zeta)$ belongs to $L^2(\D)$. To see this,
+for $d=|\zeta-\eta|>0$ split the integral of
+$1/(|z-\zeta||z-\eta|)$ over $\D$ into the discs of radius $d/2$ at the
+two points and the rest. Each disc costs at most $2\pi$. On the rest use
+the half-sum of the inverse squares, obtaining $O(\log(4/d))$ in total.
+Tonelli's theorem and $I(\mu)<\infty$ give the assertion about $P$.
+Integrate the displayed estimate against $\mu$ and apply Cauchy--Schwarz.
+Countable intersection proves the lemma.\qmark
+
+\hd{Lemma 2 (a straight side).}
+Suppose an interior curve tending to $\zeta\in\T$ is mapped by $\ph$ to a
+curve tending to $w\in\partial\Om\cap\C$. Assume that, near $w$, the curve
+eventually lies in a one-sided half-disc in $\Om$ whose diameter is a radial
+segment of $\partial\Om$ with $w$ in its interior. Then $\zeta$ is a side point.
+
+\hd{Proof.}
+Write $g=\ph^{-1}$. On a smaller half-disc, $\log|g|$ is harmonic and negative.
+It tends continuously to zero on the diameter, since every $\{|g|\le r\}$,
+$r<1$, is compact in $\Om$. Odd reflection and a local harmonic conjugate give
+a holomorphic continuation of $g$ from this side, by exponentiation and a
+constant phase adjustment. The normal derivative of $\log|g|$ is nonzero
+at $w$ by the boundary point lemma. The continuation takes $w$ to $\zeta$
+by the curve assumption. The inverse of the extension agrees with $\ph$ on an open set accumulating at $\zeta$ and hence throughout a small disc neighbourhood intersected with $\D$.\qmark
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[teal!9] (0,0) circle (1.23);
+ \draw[ink] (0,0) circle (1.23);
+ \draw[teal,very thick] (1.065,-.615) arc (-30:30:1.23);
+ \fill[ink] (-.31,.22) circle (1.6pt) node[above] {$a$};
+ \draw[brick,thick,->] (-.31,.22)--(1.19,.006);
+ \fill[brick] (1.23,0) circle (1.6pt) node[right] {$\zeta$};
+ \node[muted] at (0,-1.65) {\small Parameter disc};
+ \draw[ink,->] (2.55,0)--(4,0) node[midway,above] {$\ph$};
+ \begin{scope}[shift={(6.6,-.36)}]
+  \fill[teal!10] (-1.2,0) arc (180:0:1.2)--cycle;
+  \draw[teal,dashed] (-1.2,0) arc (180:0:1.2);
+  \draw[ink] (-2,0)--(2,0);
+  \draw[teal,very thick] (-1.2,0)--(1.2,0);
+  \draw[brick,thick,->] (-1.66,1.43) .. controls (-1.21,1.22) and (.21,1.28) .. (0,.045);
+  \fill[brick] (0,0) circle(1.6pt) node[below] {$w$};
+  \node[muted] at (0,-1.29) {\small One side of the ray};
+ \end{scope}
+\end{tikzpicture}
+\par{\small\color{muted}Reflection uses only the indicated side. Other slits may accumulate on the opposite side.}
+\end{center}
+
+
+\newpage
+\sect{4}{Necessity of the capacity condition}
+Assume (i) and suppose $K(\Om)$ has positive capacity. Let $\mu$ be a
+finite-energy probability on this set. The lift $h=\psi\circ\ph:\D\to S$
+is conformal onto its image. Use any smooth conformal metric on $S$.
+Choose compact sets $B_j$ exhausting $S$ by their interiors, all containing
+$h(\overline{\frac12\D})$. By parabolicity take smooth cutoffs $v_j=1$
+on $B_j$ with $\|\nabla v_j\|_2<2^{-j}$. Thus
+\[
+                       \rho_0=\sum_j|\nabla v_j|\in L^2(S).
+\]
+Include also the densities $\mathbf 1_{B_j}$ and, for each critical point
+or pole of $f$, a density supported in a coordinate disc about that point,
+given near the origin of its coordinate $u$ by the length element
+\[
+                       \frac{|du|}{|u|\log(1/|u|)}.
+\]
+Each of these last metrics has finite area and infinite distance to its
+centre. Use $0<|u|<1/2$ after rescaling. There are only countably many.
+At a pole which is also a critical point use a single cusp. Pull back all the length elements by $h$. Injectivity and conformal
+invariance bound each squared $L^2$ norm by its original value.
+
+Lemma 1 gives a chord to some $\zeta\in K(\Om)$ with finite length for
+every pullback. Its $h$-image stays in a compact set. Otherwise it leaves
+the support of every $v_j$, incurring cost at least one for each summand
+of $\rho_0$. It therefore has finite length in the chosen smooth metric by a density
+$\mathbf 1_{B_j}$, so tends to a point $p$ in that compact set. The cusp
+metrics exclude the poles and critical points.
+
+Consequently the $\ph$-image tends to $w=f(p)\in\partial\Om\cap\C$.
+An interior limit is impossible by continuity of $\ph^{-1}$. In a small
+polar rectangle $V$ about $w$ there is a regular inverse $\chi$ with
+$\chi(w)=p$, agreeing with $\psi$ along the final part of the image chord.
+Use a local angular coordinate $y$ and let $J$ be the set of angles for
+which $\psi$ agrees with $\chi$ at some point of $V\cap\Om$.
+
+\hd{Radial continuation.}
+The set $J$ is open by local uniqueness. For $y\in J$ the \emph{whole}
+radial interval in $V$ at angle $y$ lies in $\Om$ and carries $\chi$.
+Indeed, one may retrace the lift inward, and outward the chart itself
+continues the lift to any point of the interval. In particular $\arg w$
+does not lie in $J$. The connected tail of angular coordinates on the
+image chord lies in one component of $J$ ending at $\arg w$.
+
+That component supplies a full half-neighbourhood of $w$ on one side of
+its ray. The middle radial segment is disjoint from $\Om$, since any point
+of it in $\Om$ would give $\psi=\chi$ there by continuity from this side.
+Lemma 2 now contradicts $\zeta\in K(\Om)$. This proves (i)$\Rightarrow$(ii).
+The reverse implication will use a construction on the parameter disc.
+
+
+\newpage
+\sect{5}{Two ingredients for attaching half-planes}
+The first ingredient is a logarithmic potential of Evans type. It gives a single height on the disc with controlled
+energy. Its trace on each complementary arc has exactly one minimum.
+
+\hd{Lemma 3 (potential).}
+Let $\varnothing\ne K\subset\T$ be compact and polar. There is a probability
+$\nu$ on $K$ for which
+\[
+             U(z)=\int_K\log\frac4{|z-\zeta|}\dc\nu(\zeta)
+\]
+tends to $+\infty$ uniformly as $z$ tends to $K$. On $\overline\D\setminus K$
+we have $U\ge\log 2$, and for $N>0$
+\[
+             \int_{\D\cap\{U<N\}}|\nabla U|^2\dc A\le 2\pi N .       \tag{1}
+\]
+On every component of $\T\setminus K$, the trace of $U$ is strictly
+convex in angle with strictly positive second derivative.
+
+\hd{Proof.}
+Truncate the kernel at height $M$ and minimise its energy over probability
+measures on $K$. Continuity and compactness give a minimiser $\nu_M$.
+The minimum $a_M$ tends to infinity. Otherwise a weak limit along an
+unbounded sequence would have bounded energy for every fixed truncation
+and hence finite energy. Variation toward a point mass at any $\zeta\in K$
+shows that the truncated potential of $\nu_M$ at $\zeta$ is at least $a_M$.
+Choose $M_j$ with $a_{M_j}\ge 2^{2j}$ and put
+$\nu=\sum_{j\ge1}2^{-j}\nu_{M_j}$. Each truncated potential is continuous.
+The lower bounds for the individual terms give uniform divergence near $K$,
+since all other terms are nonnegative there. More explicitly, the $j$th term alone is at least $2^{j-1}$ throughout some neighbourhood of $K$.
+
+Off $K$ the potential is harmonic. On a large circle its outward flux is
+$-2\pi$, by the logarithmic kernel. For a regular level $s$, apply the
+divergence theorem to $\{U<s\}$ cut off by a sufficiently large circle.
+The flux across $\{U=s\}$ is therefore $\int_{\{U=s\}}|\nabla U|\,dl=2\pi$.
+The coarea formula between levels $0$ and $N$ gives (1).
+Finally the angular second derivative of a single kernel on a gap is
+$\tfrac14\csc^2((\theta-\arg\zeta)/2)$. Integrating proves the last claim.\qmark
+
+\medskip
+The second ingredient lets us change a boundary coordinate while keeping the
+projection locally univalent everywhere on an attached half-plane.
+We include the approximation argument to keep track of the range at both ends
+of the real axis. This is essential when a side has finite length.
+
+\hd{Lemma 4 (real trace).}
+Let $P:\R\to\R$ be $C^1$ with $P'>0$. For every positive continuous
+$\epsilon$ on $\R$ there is an entire function $p$, real on $\R$, such that
+$p'$ has no zeros in $\C$, $p'>0$ on $\R$, $p(k)=P(k)$ for $k\in\mathbb Z$ and
+\[
+                  |p-P|+|p'-P'|<\epsilon\quad\text{on }\R.
+\]
+In particular $p(\R)=P(\R)$.
+
+
+\newpage
+\sect{6}{Approximation with a nonvanishing derivative}
+\hd{Proof of Lemma 4.}
+Write $g_0=\log P'$. We construct a real entire $g$ approximating $g_0$
+with any prescribed positive continuous pointwise tolerance $\delta$ on
+$\R$ and satisfying
+\[
+        \int_k^{k+1} e^{g(x)}\dc x=P(k+1)-P(k)
+                       \qquad(k\in\mathbb Z).                         \tag{2}
+\]
+Then $p(z)=P(0)+\int_0^z e^{g(w)}\dc w$ is entire with zero-free derivative.
+Choose $\delta$ so small on each unit interval that $|e^g-P'|$ there is
+less than one third of the minimum of $\epsilon$ on that interval.
+A continuous minorant can be taken by linear interpolation of suitably
+small bounds at successive integers. By (2) we have equality of values at
+the integers, and integrating the derivative error gives the required
+estimate on each interval. Monotonicity gives the range assertion.
+
+\hd{Finite constraints.}
+For $n\ge0$ consider the compact set
+\[
+       L_n=\{|z|\le n\}\ \cup\ [-n-1,-n]\ \cup\ [n,n+1].
+\]
+Let $G$ be continuous on $L_n$, holomorphic in its interior, and symmetric
+under complex conjugation. We can approximate $G$ uniformly there by real
+polynomials with the same values at every integer in $L_n$ and the same
+integrals of the exponential on all complete unit intervals with integer
+endpoints in $L_n$.
+
+Indeed, Mergelyan's theorem [7] and symmetrisation give unconstrained real
+polynomial approximations. Let $\mathcal F$ be the finite vector consisting
+of the specified values and integrals. The differential at $G$ applied to
+a real polynomial $q$ consists of evaluations of $q$ and the integrals
+$\int_k^{k+1}q e^G$. These functionals are independent on real polynomials.
+A vanishing linear combination would define a signed measure on
+$[-n-1,n+1]$ annihilating all polynomials, hence zero by Weierstrass.
+Its atoms and its densities on disjoint open intervals give all coefficients
+zero. Thus there are real polynomials $q_i$ whose differential vectors
+form a basis. The implicit function theorem applied to
+\[
+            \mathcal F(H+\textstyle\sum_i t_i q_i)=\mathcal F(G)
+\]
+at $(G,0)$ supplies real coefficients $t_i\to0$ as $H\to G$ in the real
+Banach space of symmetric continuous functions on $L_n$. Taking polynomial
+$H$ proves the assertion.
+
+\hd{Induction.}
+Start with the constant $Q_0=g_0(0)$. On $L_n$ set $G=Q_n$ on the disc
+and $G=g_0$ on the two added intervals. The values agree at $\pm n$ by
+induction. Use the preceding assertion to obtain $Q_{n+1}$ within
+$2^{-n-2}\min(1,\min_{[-n-1,n+1]}\delta)$ of $G$. This preserves (2)
+on the old intervals and imposes it on the new ones. The polynomials
+converge locally uniformly to an entire function $g$. At any real point
+sum the errors beginning with the step at which its interval first appears.
+Their sum is less than $\delta$ there. The integral identities pass to
+the limit, proving the lemma.\qmark
+
+
+\newpage
+\sect{7}{A locally univalent entire realisation}
+Assume (ii) of Theorem B, put $K=K(\Om)$ and take $U$ from Lemma 3.
+For each component $J$ of $\T\setminus K$ choose $0<c_J\le1$ with
+$\sum_J c_J\le1$. On $J$ the continuations of $\ph$ agree locally.
+Overlapping radial segments have the same direction. Hence
+$\ph=e^{i\alpha}b$ on $J$ for a fixed angle $\alpha$ and a positive real
+analytic function $b$ with nonzero tangential derivative. In particular
+$b$ is one-to-one on $J$.
+
+\hd{A coordinate on one arc.}
+Write $c=c_J$ and $m=\min_J U$. Because $U$ tends to infinity at both
+ends of $J$ and has strictly positive angular second derivative, there is
+a clockwise real analytic parametrisation $\beta:\R\to J$ satisfying
+\[
+                 U(\beta(t))=m+c\log(1+t^2)=:V(t).
+\]
+It has nonzero speed. Away from the minimum this follows by inversion.
+At the minimum take the signed square roots of the two height differences,
+which have nondegenerate quadratic zeros. Choose $\sigma\in\{1,-1\}$ so that
+$P(t)=\sigma b(\beta(t))$ is increasing. Put $I=P(\R)$ and
+$A=U\circ(\sigma b)^{-1}$ on $I$, where the inverse takes values on $J$.
+
+Apply Lemma 4 to $P$ so closely that $W(t)=A(p(t))$ satisfies
+\[
+       W(k)=V(k)\quad(k\in\mathbb Z),\qquad
+       |W'(t)-V'(t)|\le\frac{c}{1+t^2}.                             \tag{3}
+\]
+Indeed $A'$ is continuous on $I$. On each compact unit interval the chain
+rule gives a positive tolerance for $P,P'$ by compactness, and we take
+a continuous minorant as in Lemma 4. The exact range in that lemma makes
+$W$ well-defined. Integrating (3) from $0$ for $|t|\le1$ and from successive
+integers tending to the respective infinity otherwise gives
+\[
+         |W(t)-V(t)|\le c\min(|t|,1/|t|)\qquad(t\ne0).               \tag{4}
+\]
+
+\hd{The surface.}
+To $\overline\D\setminus K$ attach one closed upper half-plane per arc $J$.
+Identify $t\in\R$ with $(\sigma b)^{-1}(p(t))\in J$. These are homeomorphisms
+reversing boundary orientation. Use the projection
+\[
+ F=\ph\ \text{ on the disc},\qquad
+ F(z)=e^{i\alpha}\sigma p(z)\ \text{ on the attached half-plane}.
+\]
+On the seam the two values coincide. Both local maps have nonzero derivative,
+and the interiors map locally to opposite sides of the same line by the
+orientation choice. The common projection is therefore a complex chart
+through the seam. This defines a holomorphic local homeomorphism on the
+resulting surface $X$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[teal!8] (0,0) rectangle (11.3,1.55);
+ \draw[ink,thick] (-.18,0)--(11.5,0);
+ \foreach \a in {.65,1.35,2.05,2.75,3.45,4.15,4.85,5.55,6.25,6.95,7.65,8.35,9.05,9.75,10.45}{
+ \draw[teal!42,thin] (\a,0)--(\a,1.55);}
+ \node[fill=teal!8,text=ink] at (5.65,1.17) {Attached half-plane};
+ \node[ink] at (5.65,-.46) {Disc side};
+ \draw[brick,very thick,->] (2.1,0)--(4.21,0);
+ \draw[teal,very thick,->] (9.2,-.10)--(7.09,-.10);
+ \node[muted,fill=teal!8] at (2.67,.47){\small increasing $t$};
+ \node[muted,fill=teal!8] at (8.38,.47){\small positive disc orientation};
+\end{tikzpicture}
+\par{\small\color{muted}A local view of the seam. The seam itself consists of regular points of the projection.}
+\end{center}
+
+
+\newpage
+\sect{7.1}{Topology and energy of the extension}
+The gluing gives a Hausdorff second countable surface. Each retained circle
+point has a neighbourhood meeting just its own seam, with ordinary half-disc
+neighbourhoods on both sides. Distinct points on the seams can be separated
+using disjoint base neighbourhoods and narrow collars of their respective
+intervals. Interior points can be separated using charts away from seams.
+Countable bases on the interiors together with a countable cover by seam
+charts suffice. Vertical contraction of each closed half-plane onto its
+boundary fixes the disc and gives a deformation retraction, continuous
+locally also along every seam. The remaining $\overline\D\setminus K$
+contracts radially to $0$. Thus $X$ is simply connected and noncompact. For instance, the projection is nonconstant and holomorphic, which rules out compactness.
+
+\hd{An exhaustion.}
+Set $H=U$ on the disc. In the coordinate $re^{i\theta}$ of each half-plane put
+\[
+ H(re^{i\theta})=(1-\theta/\pi)W(r)+(\theta/\pi)W(-r),
+                     \qquad 0\le\theta\le\pi,
+\]
+with value $m$ at $0$. The traces agree. This is locally Lipschitz also at
+$0$, since the radial derivatives are bounded there and $W(r)-W(-r)=O(r)$.
+The analytic seam charts preserve local Lipschitz regularity on both sides.
+As $W\ge m$, only arcs with $m\le N$ can contribute to $\{H\le N\}$.
+There are finitely many such arcs. In fact $\{U\le N\}\cap\T$ is compact
+and disjoint from $K$, hence covered by finitely many arcs. By (4) the
+height tends uniformly to infinity on each attached half-plane as
+$r\to\infty$. The sublevel is a finite union of compact images, so $H$ is proper.
+
+\hd{The energy bound.}
+In a half-plane (3) and (4) give
+\[
+ |H_\theta|\le (2c/\pi)\min(r,r^{-1}),\qquad
+ |H_r|\le c(2r+1)/(1+r^2).
+\]
+Thus the angular term integrated against $\dc r\dc\theta/r$ costs at most
+$C c^2$. On $\{H\le N\}$ we have $c\log(1+r^2)\le N+c$ by (4).
+Since $(2r+1)^2\le 5(1+r^2)$, integration of the squared radial derivative
+against $r\dc r\dc\theta$ costs at most $C c(N+c)$, with an absolute $C$.
+Summing and using (1) gives
+\[
+           \int_{\{H<N\}}|\nabla H|^2\dc A=O(N)\qquad(N\ge1).        \tag{5}
+\]
+The seams have area zero. Consequently $\min(1,(2-H/N)_+)$ is compactly
+supported, eventually one on any fixed compact set, and has energy $O(1/N)$.
+This rules out disc type. Indeed every such cutoff on $\D$ equal to one
+on $\{|z|\le1/2\}$ has energy at least $2\pi/\log 2$ by Cauchy--Schwarz
+on radii. By uniformisation $X$ is conformally the plane.
+
+\hd{Exactness.}
+Choose a conformal isomorphism $q:\C\to X$ and take $f=F\circ q$. Every segment in $\Om$
+lifts on the disc. At a finite radial endpoint no such lift can accumulate
+in the disc or an attached interior. At a seam the projection of the disc
+side lies locally strictly to one side of the radial line, also excluding
+accumulation there. Thus the lift leaves every compact subset and cannot
+continue. This proves (iii). Since (iii) implies (i), Theorem B follows.\qmark
+
+
+\newpage
+\sect{8}{A construction in logarithmic coordinates}
+We next build stars to which the criterion applies. Fix $a>0$ and write
+$w=ae^{x+i\theta}$, identifying directions with angles modulo $2\pi$.
+Let $\varnothing=D_0'\subset D_1'\subset D_2'\subset\cdots$ be increasing
+finite sets of angles, where equality is allowed. For $n\ge1$ prescribe
+a positive step $b_n$ constant on each component of $\T\setminus D_n'$.
+Assume, for some $C$ independent of $n$, that
+\[
+                         \int_\T\frac{\dc\theta}{b_n(\theta)}\le C.    \tag{6}
+\]
+Write $x_0=0$ and $x_n=\sum_{j=1}^n b_j$ off $D_n'$. If $\theta$ first
+enters $D_n'$ at step $n$, set $X(\theta)=x_{n-1}(\theta)$.
+At all other angles set $X(\theta)=\lim_n x_n(\theta)$.
+
+\hd{Lemma 5.}
+The domain $\Om$ with radial bound $ae^{X(\theta)}$ is an inverse star
+of a locally univalent entire function.
+
+\hd{Proof.}
+For every $x<X(\theta)$ some finite partial sum before the first cut,
+possibly $x_0$, exceeds $x$ and stays constant near $\theta$. This proves
+lower semicontinuity. If $\Om=\C$ take the identity. Otherwise let
+$\ph:\D\to\Om$ be as before. On $\Om$ put $L=0$ for $|w|\le a$ and use
+linear interpolation between levels on each ray,
+\[
+            L(ae^{x+i\theta})=n-1+\frac{x-x_{n-1}(\theta)}{b_n(\theta)}
+            \quad (x_{n-1}(\theta)\le x\le x_n(\theta)).
+\]
+Use only levels before the angle is cut and points of $\Om$. The formulas
+agree at the joins. Locally a finite partial sum valid in a neighbourhood
+exceeds the current $x$, so locally only finitely many levels are used,
+with the same step values throughout that angular neighbourhood.
+This proves local Lipschitz continuity.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[teal!8] (0,0) rectangle (11.5,.55);
+\fill[teal!16] (0,.55) rectangle (11.5,1.07);
+\fill[teal!7] (0,1.07) rectangle (4,1.86);
+\fill[teal!7] (4,1.07) rectangle (11.5,1.54);
+\fill[teal!16] (0,1.86) rectangle (2.37,2.69);
+\fill[teal!16] (2.37,1.86) rectangle (4,2.24);
+\fill[teal!16] (4,1.54) rectangle (8.4,2.47);
+\fill[teal!16] (8.4,1.54) rectangle (11.5,2.05);
+\draw[ink,->] (0,0)--(12.04,0) node[right] {$\theta$};
+\draw[ink,->] (0,0)--(0,3.01) node[above] {$x$};
+\draw[teal] (0,.55)--(11.5,.55) (0,1.07)--(11.5,1.07) (0,1.86)--(4,1.86)
+ (4,1.54)--(11.5,1.54) (0,2.69)--(2.37,2.69) (2.37,2.24)--(4,2.24)
+ (4,2.47)--(8.4,2.47) (8.4,2.05)--(11.5,2.05);
+\foreach \x/\y in {2.37/1.86,4/1.07,8.4/1.54}{
+ \draw[brick,very thick,->] (\x,\y)--(\x,2.99);
+ \fill[brick] (\x,\y) circle (2pt);}
+\foreach \y/\i in {.55/1,1.07/2,1.86/3,2.69/4}
+ \node[muted,left,font=\small] at (0,\y) {$x_{\i}$};
+\node[ink,font=\small] at (6.1,2.005) {$L\in(3,4)$};
+\node[ink,font=\small] at (6.1,.81) {$L\in(1,2)$};
+\end{tikzpicture}
+\par{\small\color{muted}Each shaded layer adds one to the height $L$. A red ray starts where a new cut appears.}
+\end{center}
+In these conformal coordinates the energy of $L$ on the $n$th layer is
+precisely the integral in (6). Thus the local Lipschitz constant of
+$\log(1+L)$ is square integrable on $\Om$, with squared integral at most
+$C\sum_{n\ge1}n^{-2}$. The layer boundaries have area zero.
+
+
+\newpage
+\sect{8.1}{The boundary of the constructed star}
+Suppose that $K(\Om)$ has positive capacity. Apply Lemma 1 on the parameter
+disc to the pullbacks by $\ph$ of the following densities on $\Om$.
+Use first the local Lipschitz constant of $\log(1+L)$, then the spherical
+metric, and finally one cusp metric as in Section 4 at each of the countably
+many points
+\[
+                 a\exp(x_{j-1}(\theta)+i\theta),
+                        \qquad \theta\in D_j'\setminus D_{j-1}' .
+\]
+Thus for a chord ending at a point of $K(\Om)$ the image curve has bounded
+$L$, since the variation of $\log(1+L)$ on each compact subarc is bounded
+by its length in the first density. Choose an integer $n$ with $L<n-1$
+throughout this curve. The image modulus is bounded by the finite maximum of
+$ae^{x_n}$ on the cells and of the earlier truncated radii on cut angles.
+Its limit in the spherical metric is therefore a finite point
+$w\in\partial\Om$, distinct from all the indicated tips.
+
+For clarity, if the limiting angle $\theta_0$ did not belong to $D_n'$,
+the curve would eventually lie over a single cell and satisfy
+$x\le x_{n-1}<x_n$ there. The limit would be interior. So $\theta_0$
+first entered at some stage $j\le n$ and
+\[
+                  \log(|w|/a)>x_{j-1}(\theta_0).
+\]
+Indeed equality was excluded by the cusp metric. The curve is eventually
+on one side of the cut, over a fixed adjacent cell of $\T\setminus D_n'$,
+because it cannot cross the missing ray near $w$. On this cell,
+$x_{n-1}$ is at least $\log(|w|/a)$, and $x_n$ is strictly larger.
+The sector therefore contains a full one-sided half-disc at $w$.
+Its diameter on the missing ray is in the boundary. Lemma 2 gives the
+contradiction. Theorem B proves Lemma 5.\qmark
+
+\medskip
+\sect{9}{Prescribing every exceptional direction}
+\hd{Proof of Theorem A.}
+Necessity follows from Gross's theorem and Section 1. Write a given null
+$F_\sigma$ set as $E=\bigcup_{k\ge1} C_k$ with $C_k$ increasing and compact.
+List the pairs $(k,I)$ with $I$ a component of $\T\setminus C_k$.
+For $C_k=\varnothing$ use the whole circle as one component. Even when
+the same interval recurs, pairs with different indices are distinct.
+
+At step $n$, use all previously unused pairs among the first $n$ in the
+list whose first index is at most $n$. Add finitely many pairs of index $n$
+so that the resulting finite union $U_n$ satisfies
+\[
+                         |\T\setminus U_n|\le 2^{-n}.
+\]
+This is possible because $C_n$ has length zero and no pair of index $n$
+was used at any earlier step. Each pair is used exactly once.
+Every point outside $E$ belongs to infinitely many $U_n$, since it belongs
+to one component for each $k$. A point in $C_k$ belongs to only finitely
+many $U_n$, since only indices below $k$ can contribute and at most one
+pair for each such index contains it.
+
+
+\newpage
+\sect{9.1}{The step lengths}
+Take $a=1$ and let $D_n'$ consist of all endpoints of the selected components
+up to and including step $n$. The whole circle has no endpoints.
+All cut directions belong to $E$. Off $D_n'$ put
+\[
+                   b_n=2^{-n}+\mathbf 1_{U_n}.
+\]
+The reciprocal integral is at most $2\pi+2^n|\T\setminus U_n|\le 2\pi+1$.
+On uncut rays the sum of the steps is finite exactly at points of $E$.
+Every cut ray stops at finite radius by construction. Lemma 5 now gives
+exactly $E$ and Theorem B gives a realisation without critical points.
+The escape assertion was proved at the end of Section 7.\qmark
+
+\medskip
+\sect{10}{Prescribing the radii up to countably many cuts}
+\hd{Proof of Theorem C.}
+Choose $a>0$ so small that $Y=\log(R/a)-1\ge1$. Such a choice is possible
+by lower semicontinuity and compactness. The set $\{Y\le n\}$ is compact
+and null. Choose nested finite cut sets $D_n'\subset D_0$ with the following
+properties.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item The complementary intervals have length less than $2^{-n}$.
+\item Those meeting $\{Y\le n\}$ have total length at most $2^{-n}$.
+\end{itemize}
+Indeed cover the compact set by an open set of length less than $2^{-n}$
+and take the mesh smaller than the distance to its complement, using
+density of $D_0$. When the compact set is empty only the mesh matters.
+
+On a component $I$ of $\T\setminus D_n'$ put
+\[
+        M_n|_I=\min\{n,\inf_I Y\},\qquad
+        b_n=2^{-n}+M_n-M_{n-1},\qquad M_0=0 .
+\]
+Nestedness gives $M_n\ge M_{n-1}$ off the cuts. Outside intervals of
+total length at most $2^{-n}$ we have $M_n=n$ and $M_{n-1}\le n-1$.
+Thus (6) holds with $C=2\pi+1$. At every uncut angle $\theta$,
+lower semicontinuity and shrinking mesh imply $M_n(\theta)\uparrow Y(\theta)$,
+including the case $Y(\theta)=\infty$. Consequently
+\[
+              \lim_n x_n(\theta)=1+Y(\theta)=\log(R(\theta)/a).
+\]
+On $D_*=\bigcup_n D_n'\subset D_0$ only previously infinite radii have been
+shortened. This proves the result by Lemma 5.\qmark
+
+\hd{A fixed radius on a prescribed set.}
+For a compact null set $F$ use $R=1$ on $F$ and $R=\infty$ elsewhere.
+The result gives escape at radius one throughout $F$, no matter how close
+its size is to positive length. The additional directions can be confined
+to any prescribed countable dense subset of $\T\setminus F$.
+The next result explains why an allowance for extra directions is needed.
+
+
+\newpage
+\sect{11}{When all prescribed radii are equal}
+\hd{Proposition 6.}
+Let $F\subset\T$ be compact. A star with $R=1$ on $F$ and $R=\infty$ off $F$
+is realisable in the plane if and only if $F$ is polar. More generally,
+for any inverse star in the plane let $B=\{\xi:R(\xi)<1\}$. Then every
+compact subset of
+\[
+                          \{R=1\}\setminus\overline B
+\]
+is polar. Thus even finitely many earlier obstructions cannot suffice for
+a compact set of positive capacity at radius one.
+
+\hd{Necessity.}
+If such a compact subset carried a finite-energy probability, restrict
+and renormalise it to a small closed subarc of positive mass in an open
+arc disjoint from $\overline B$. Use the inverse $\psi$ on the sector
+inside the unit disc over that open arc, where it is defined and univalent.
+Pull back the spherical metric and cusp metrics at infinity and at the poles
+and critical points of $f$. Extend these densities by zero to the remaining
+part of $\D$. The pullbacks have finite area by injectivity, as in Section 4. By Lemma 1 some chord approaches a point $\xi$ of the compact
+subset in this sector with inverse tending to a finite regular point $p$.
+The regular chart over $\xi$ at $p$ then agrees with $\psi$ on the intersection
+of a small disc at $\xi$ with $\D$, by connectedness and local uniqueness.
+It continues the inverse along the radius through $\xi$, a contradiction.
+
+\hd{Sufficiency.}
+For nonempty polar $F$ take the proposed star and suppose $K(\Om)$ has
+positive capacity. With $\ph$ as in Section 2 apply Lemma 1 to the
+pullbacks of the spherical metric and a cusp metric at infinity.
+We can also exclude limits in $F$ simultaneously. Take the potential
+$U$ of Lemma 3 with $K=F$ in the value plane. On $|w|<3/2$ use the density
+\[
+                       \frac{|\nabla U|}{1+U}
+\]
+off $F$, extended by zero elsewhere. Its square is integrable by the
+same flux calculation as in Lemma 3, summing over unit layers of $U>0$.
+Every curve tending to $F$ has infinite length in this metric by variation
+of $\log(1+U)$. Thus some chord to $K(\Om)$ has image tending to a finite
+boundary point $w$ with $|w|>1$. Its final part lies in a single sector
+over a component of $\T\setminus F$. The angle of $w$ is one endpoint of
+that component, so there is a straight side at $w$ on the approach side.
+Lemma 2 gives the contradiction. Apply Theorem B. The empty case is immediate.\qmark
+
+\hd{Example.}
+The middle-thirds Cantor set on a short circular arc has zero length and
+positive capacity. Its natural probability has finite energy, since two
+independent digit sequences agree in their first $n$ digits with probability
+$2^{-n}$ and their first difference controls the logarithm of inverse distance.
+Theorem A realises exactly those directions. Proposition 6 rules out a
+common finite obstruction radius, by rescaling.
+
+
+\newpage
+\sect{12}{Gauges arbitrarily close to length}
+\hd{Corollary 7.}
+Let $h$ be a continuous increasing gauge with $h(0)=0$ and $h(t)/t$
+nonincreasing for small $t>0$, tending to infinity as $t\downarrow0$.
+There is a locally univalent entire function and an inverse germ with
+exceptional set $E$ such that
+\[
+                  0<\mathcal H^h(E)<\infty .
+\]
+The inverse escapes at radius one on a compact subset $F\subset E$
+with $E\setminus F$ countable. In particular this includes
+$h(t)=t\log\log(e^e/t)$ near zero.
+
+\hd{Proof.}
+In a short angular interval of length $\ell_0$ choose
+$\ell_n$ with $h(\ell_n)=2^{-n}h(\ell_0)$ and
+$\ell_n\le\ell_{n-1}/2$. This is possible by the ratio condition and
+continuity. At each stage keep the two end intervals of length $\ell_n$
+in each parent. The limit $F$ is null since
+$2^n\ell_n=h(\ell_0)\ell_n/h(\ell_n)\to0$. The stage covers have uniformly
+bounded $h$-cost.
+
+Give the two children equal mass. An interval of length
+$\ell_n\le r<\ell_{n-1}$ meets at most two parent interiors, with total
+mass at most $4\cdot 2^{-n}\le 4h(r)/h(\ell_0)$. Endpoints have zero mass.
+Summing over any fine cover proves positivity. Passing to chordal distances
+on a short arc changes the bounds only by constant factors by the ratio
+condition. Apply Theorem C at radius one. A countable set has zero
+$h$-measure, giving the assertion.\qmark
+
+
+\medskip
+\sect{13}{Simultaneous realisation}
+The criterion in Theorem B also works for prescribing multiple inverse
+germs of a \emph{single} function. For stars centred at $w_j$ apply the
+criterion after translating $w_j$ to zero.
+
+\hd{Theorem D.}
+Let $(\Om_j,w_j)$ be any nonempty finite or countably infinite list
+of proper stars satisfying the criterion of Theorem B. The centres may
+coincide, and repetitions are allowed. There is one entire function $f$
+with $f'$ nowhere zero and regular inverse germs over $w_j$ having exactly
+these stars. The images of the stars under the selected inverses are
+pairwise disjoint. We may also require every complex value to be taken
+infinitely often by $f$.
+
+In particular any sequence of nonempty null $F_\sigma$ sets can be the
+exact exceptional sets of selected inverse germs over a \emph{common} value.
+This follows from Theorem A because every nonempty exceptional set gives
+a proper star. A whole-plane star would force the inverse to be an injective
+entire function, hence affine, and would preclude any second germ.
+
+\hd{Idea of proof.}
+Connect successive parameter discs by horizontal strips, using one
+boundary arc on each disc. Each strip must send its two boundary lines
+to two specified intervals in the plane. Matching the two derivatives
+determines the traces up to two constants. One complex integral joins
+these constants. We arrange this integral together with all the real
+interval constraints of Lemma 4 and then control the energy of each strip
+uniformly.
+
+
+\newpage
+\sect{14}{A strip with two prescribed boundary traces}
+Let $s_0(t)=t$, $s_1(t)=t+i\pi$ and $S=\{0\le\Im z\le\pi\}$.
+
+\hd{Lemma 8.}
+For $j=0,1$, let $B_j:\R\to\C$ be $C^1$ maps with
+$B_j'(t)=\lambda_j v_j(t)$, where $|\lambda_j|=1$ and $v_j>0$.
+Given a positive continuous tolerance on each line, there exists an entire
+function $Q$ with $Q'$ nowhere zero such that $Q\circ s_j$ has derivative
+a positive multiple of $\lambda_j$, agrees with $B_j$ at every integer
+and approximates $B_j$ in value and first derivative within the tolerance.
+In particular the two traces have exactly the prescribed ranges.
+
+\hd{Proof.}
+Choose $\alpha\in\R$ with $e^{i\pi\alpha}=\lambda_1/\lambda_0$.
+Seek a holomorphic function $g$ on $\C^*=\C\setminus\{0\}$ satisfying
+$g(\bar w)=\overline{g(w)}$. Set
+\[
+       Q(0)=B_0(0),\qquad
+       Q'(z)=\lambda_0\exp(\alpha z+g(e^z)).
+\]
+The derivative is entire and has no zeros. Its trace on line $j$ has the
+desired direction and speed $\exp(\alpha t+g((-1)^j e^t))$. On the two
+real half-axes of the $w$-plane prescribe the continuous target
+\[
+       G((-1)^j e^t)=\log v_j(t)-\alpha t.
+\]
+In addition to fine approximation there, impose the real constraints
+\[
+ \int_k^{k+1}\exp(\alpha t+g((-1)^j e^t))\dc t
+       =\int_k^{k+1}v_j(t)\dc t\quad(k\in\mathbb Z,\ j=0,1)           \tag{7}
+\]
+and the single complex constraint
+\[
+ i\lambda_0\int_0^\pi\exp(i\alpha u+g(e^{iu}))\dc u
+                           = B_1(0)-B_0(0).                         \tag{8}
+\]
+The latter ensures $Q(i\pi)=B_1(0)$.
+
+\hd{The circular trace.}
+Extend $G$ continuously over the upper semicircle so that (8) holds for
+$G$. Write $G(e^{iu})=a(u)+i(\omega(u)-\alpha u)$ with real continuous
+$a,\omega$. Give $a$ the required endpoint values and require
+$\omega(0)=0$, $\omega(\pi)=\alpha\pi$. In between, choose four disjoint
+closed subintervals of positive length on which $\omega$ is respectively
+$0,\pi/2,\pi,3\pi/2$, interpolating on the remaining intervals.
+With any initial positive amplitude $e^a$ of the required endpoint values,
+add nonnegative bumps on these four plateaux. The change in
+$\int_0^\pi e^{a+i\omega}\dc u$ can be any complex number, since the four
+directions generate $\C$ by nonnegative combinations. Take the real
+logarithm of the final amplitude and extend $G$ by conjugation to the
+lower semicircle.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[teal!8] (0,0)rectangle(4.4,1.65);
+ \draw[teal,thick] (0,0)--(4.4,0) (0,1.65)--(4.4,1.65);
+ \draw[brick,very thick,->] (2.2,0)--(2.2,1.65);
+ \node[muted,below] at (2.2,0) {$0$};
+ \node[muted,above] at (2.2,1.65) {$i\pi$};
+ \draw[ink,->] (4.87,.805)--(6.38,.805)node[above,midway]{$e^z$};
+ \draw[ink,dashed] (9.5,.805)arc(0:-180:1.02);
+ \draw[brick,very thick,->] (9.5,.805)arc(0:180:1.02);
+ \draw[teal,thick] (6.56,.805)--(8.26,.805) (8.7,.805)--(10.4,.805);
+ \draw[ink,fill=white] (8.48,.805) circle(1.6pt);
+ \node[below] at (9.5,.805){$1$};
+ \node[below] at (7.46,.805){$-1$};
+\end{tikzpicture}
+\par{\small\color{muted}The vertical segment in (8) becomes the upper semicircle in the approximation problem.}
+\end{center}
+
+
+\newpage
+\sect{14.1}{Preserving the integral between the lines}
+At step $n\ge0$ take the annulus $e^{-n}\le|w|\le e^n$ together with the
+segments $w=\pm e^t$, $|t|\le n+1$. For $n=0$ the annulus is the unit
+circle. A continuous symmetric function on this compact set, holomorphic
+on its interior, admits uniform approximation by real Laurent polynomials.
+Indeed the complement on the sphere has two components, containing
+$0$ and $\infty$. Apply the finite-component form of Mergelyan's theorem [7],
+move the poles to $0,\infty$ by Runge's theorem and symmetrise.
+
+As in Section 6, we require the approximation to preserve
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item all the values at $\pm e^k$ for integers $|k|\le n+1$,
+\item the integrals (7) on all included unit intervals,
+\item the real and imaginary parts of (8).
+\end{itemize}
+To check independence of the differentials it suffices to test on the
+graph formed by the unit circle and those real segments. It has empty
+interior and again just two complementary components. Real Laurent
+polynomials are therefore dense in the continuous symmetric functions
+on the graph, even when the approximation step itself uses a thick annulus.
+
+Variations supported inside the upper semicircle, extended by conjugation,
+give arbitrary complex changes in the differential of (8). Indeed the
+coefficient of the variation under the integral is continuous and nowhere
+zero, so one can divide a compactly supported complex bump by it.
+The other differentials vanish on these variations. Real bumps on the
+open unit intervals in the $t$ coordinates then isolate the differentials
+of (7), whose weights are strictly positive. Only point evaluations remain,
+and these are independent. This proves surjectivity, so the same implicit
+function argument as in Lemma 4 enforces all the finite constraints.
+
+Start at $n=0$ with the target function on the graph. At later steps keep
+the previous Laurent polynomial on the annulus and use the target on the
+four extensions of the real segments. The preserved endpoint values make
+this continuous. Take the error at step $n$ less than $2^{-n-2}$ times
+the minimum of one and the desired tolerance for $G$ on the included
+real segments. Local uniform convergence on $\C^*$ gives a symmetric
+holomorphic $g$ satisfying (7) and (8). Only the two real half-axes have a prescribed approximation tolerance. On the semicircle it is the integral (8) that is kept exact. As before, the tolerances on
+successive compact intervals can be chosen to ensure the speed error is
+less than one third of the minimum required trace tolerance there.
+Integrate from integer nodes, using (7) and (8), to conclude.\qmark
+
+\hd{Why the integral is needed.}
+The straight lines containing the two ranges may be parallel, concurrent
+or identical. Regardless of their positions, (8) puts the two traces at
+the correct locations using just one additive constant for $Q$.
+
+
+\newpage
+\sect{15}{Joining countably many discs}
+\hd{Proof of Theorem D.}
+Enlarge the list to an infinite one, interleaving infinitely many copies
+of the two stars $\C\setminus[1,\infty)$ and $\C\setminus(-\infty,-1]$
+centred at zero. They are admissible by Proposition 6. Each value belongs
+to at least one of the two, so disjointness of the inverse images will
+give infinite valence everywhere.
+
+For disc $j\ge1$ choose a Riemann map $\ph_j$ onto the corresponding star
+with $\ph_j(0)=w_j$. Enlarge its polar set by finitely many points if
+necessary to have at least two complementary arcs. This is possible because
+a polar set contains no arc, and adding points preserves polarity.
+Reserve one arc for each neighbour in the chain. Apply Lemma 3 to the
+enlarged set and put
+\[
+                 H_j=j+\delta_j U_j,\qquad 0<\delta_j\le 2^{-j}.
+\]
+Choose $\delta_j$ sufficiently small that each reserved arc has minimum
+height in $[j,j+1]$. All other arcs receive the half-planes of Section 7
+using $H_j$ in place of $U$, with positive constants $c$ summing to at most
+one over the entire construction. Translating the value coordinate by
+$w_j$ has no effect on that argument.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {1.1,5.1,9.1}{
+ \fill[teal!9] (\x,0) circle (.98);
+ \draw[teal,line width=.6pt] (\x,0) circle (.98);}
+\foreach \x in {1.1,5.1}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[ink!8] (.827,.527) arc (32:-32:.975) --(3.173,-.527) arc (212:148:.975)--cycle;
+ \draw[ink,dashed] (.827,.52)--(3.173,.52) (.827,-.52)--(3.173,-.52);
+ \draw[brick,line width=1pt] (.831,.519) arc (32:-32:.98)
+ (3.169,-.519) arc (212:148:.98);
+ \foreach \p in {(.831,.519),(.831,-.519),(3.169,.519),(3.169,-.519)}
+ \filldraw[fill=white,draw=brick] \p circle(1.45pt);
+ \node[muted,font=\small] at (2,0){strip};
+ \end{scope}}
+\node[ink] at (1.1,0){$j$};
+\node[ink] at (5.1,0){$j+1$};
+\node[ink] at (9.1,0){$j+2$};
+\node[muted] at (11,0){$\cdots$};
+\end{tikzpicture}
+\par{\small\color{muted}Topology of the attachments. Each shaded strip has two infinite ends. The white circles mark omitted endpoints.}
+\end{center}
+
+\hd{Matching heights.}
+For the strip joining discs $j$ and $j+1$, write $m_0,m_1$ for the
+reserved minima and $m_*=\min(m_0,m_1)$. On the two arcs choose boundary
+parametrisations $\beta_\ell$ with height profiles
+\[
+ V_\ell(t)=m_*+\tfrac12\log(A_\ell^2+t^2),\qquad
+ A_\ell=e^{m_\ell-m_*}\in[1,e^2],\qquad \ell=0,1.
+\]
+They exist by the same signed square root argument as in Section 7.
+Choose the parametrisation clockwise on the bottom and counterclockwise
+on the top, reversing both induced boundary orientations.
+Apply Lemma 8 to $B_\ell=\ph_{j+\ell}\circ\beta_\ell$. Its derivative has
+a fixed direction on each line. Match boundary points by equality of
+projection values, using the given arc for each line. The strip projection
+$Q$ supplies conformal charts across both seams. As in (3), choose the
+tolerances so that the resulting heights $W_\ell$ on the lines satisfy
+\[
+ W_\ell(k)=V_\ell(k),\qquad |W_\ell'(t)-V_\ell'(t)|\le(1+t^2)^{-1}.
+\]
+
+
+\newpage
+\sect{15.1}{Uniform energy on the connecting strips}
+Interpolate linearly across $0\le\Im z\le\pi$ between $W_0$ and $W_1$.
+The resulting height $H$ is at least $j$ on the strip.
+Uniformly over all the strips,
+\[
+ \begin{aligned}
+ |W_\ell'(t)|&\le C(1+|t|)^{-1},\\
+ |W_\ell(t)-V_\ell(t)|&\le C(1+|t|)^{-1},\\
+ |V_0(t)-V_1(t)|&\le C(1+t^2)^{-1}.
+ \end{aligned}
+\]
+The second estimate follows by integration to the next integer, and the
+third uses $1\le A_\ell\le e^2$. Thus both partial derivatives of $H$ are
+bounded by $C'/(1+|t|)$ on the strip. Its \emph{total} Dirichlet integral
+is bounded by an absolute constant. Matching the tails of the two profiles
+is essential here, since a nonzero limiting height difference would give
+infinite transverse energy.
+
+The seam charts give a Hausdorff second countable surface as in Section 7.
+The height is proper. A sublevel meets only finitely many discs and strips,
+and on each strip the height tends to infinity uniformly at both ends.
+The argument of Section 7 applies to the remaining half-planes.
+The height is bounded on a loop, so it meets only finitely many pieces. Contract the half-planes vertically as in Section 7. The resulting loop lies in a finite initial chain. Such a
+chain is simply connected by successive applications of van Kampen's
+theorem, using collars of the attaching intervals so that each overlap
+is contractible. The whole surface is therefore simply connected.
+
+Below height $N$ the energy on disc $j$ is at most
+$2\pi\delta_j(N-j)_+$ by (1) and scaling. The total contribution of the
+half-planes is $O(N)$ by Section 7. There are at most $N$ active strips,
+so (5) still holds. The same cutoffs give plane type. Uniformisation now
+yields a single entire function without critical points. Each open disc
+gives its own injective inverse. The exactness argument in Section 7 works
+at every seam, and the open discs are disjoint. This proves Theorem D.\qmark
+
+\medskip
+\par\phantomsection\addcontentsline{toc}{section}{References}\noindent{\large\bfseries\color{ink}References}\par\nobreak\smallskip
+{\small
+\refitem{[1]}{W. Gross, \"Uber die Singularit\"aten analytischer Funktionen, \emph{Monatsh. Math. Phys.} \textbf{29} (1918), 3--47.}
+\refitem{[2]}{Z. Kuramochi, \href{https://eprints.lib.hokudai.ac.jp/repo/huscap/all/56040/JFSHIU_17_N3-4_084-095.pdf\#page=3}{An inverse theorem of Gross's star theorem}, \emph{J. Fac. Sci. Hokkaido Univ. Ser. I Math.} \textbf{17} (1963), 84--95.}
+\refitem{[3]}{Y. Nagasaka, \href{https://doi.org/10.14492/hokmj/1381758558}{A counter example of Gross' star theorem}, \emph{Hokkaido Math. J.} \textbf{6} (1977), 1--9.}
+\refitem{[4]}{S. Nadi, \href{https://arxiv.org/abs/2609.29797}{Exceptional sets of positive capacity in Gross's star theorem}, arXiv:2609.29797 (2026), preprint.}
+\refitem{[5]}{A. Ferudun, \href{https://eulersolve.org/papers/amr-022-1032/}{Iterated-logarithmic size of Gross exceptional sets}, EulerSolve AMR-022-1032 (28 October 2026), preprint.}
+\refitem{[6]}{A. Eremenko, \href{https://www.math.purdue.edu/~eremenko/dvi/gross.pdf}{What is the true exceptional set in Gross' theorem?} (2015) and \href{https://www.math.purdue.edu/~eremenko/uns1.html}{updated problem list}, entry on the exceptional set in Gross' theorem.}
+\refitem{[7]}{S. N. Mergelyan, Uniform approximations to functions of a complex variable, \emph{Uspekhi Mat. Nauk} \textbf{7}, no.~2 (1952), 31--122.}
+}
+\end{document}

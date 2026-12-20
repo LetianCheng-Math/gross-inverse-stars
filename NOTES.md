@@ -1,0 +1,31 @@
+# Scope, comparisons and proof checks
+
+Research draft of 20 December 2026. These notes describe the arguments and their limits. They record the author's checks and await independent review.
+
+## Prior work
+
+- [Kuramochi, 1963, pp. 84–85](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/56040/JFSHIU_17_N3-4_084-095.pdf#page=3) defines the radial continuation rule using regular inverse elements. He constructs separated unions of closed null sets on planar surfaces of null boundary, discusses general countable unions and leaves the simply connected case open. The last question on p. 85 explicitly asks about the complex plane.
+- [Nagasaka, 1977](https://doi.org/10.14492/hokmj/1381758558) gives exact realisation on infinitely connected planar surfaces without a Green function, as described in [Nadi's introduction](https://arxiv.org/pdf/2609.29797#page=1). The proof here uses no realisation theorem from that paper.
+- [Eremenko's question](https://www.math.purdue.edu/~eremenko/dvi/gross.pdf) and [updated list](https://www.math.purdue.edu/~eremenko/uns1.html) concern the possible size of the exceptional set. The list credits Sina Nadi with dimension one. [Nadi's preprint](https://arxiv.org/abs/2609.29797) already gives positive logarithmic capacity and positive Hausdorff measure for any specified power strictly between zero and one.
+- [Ferudun, 2026](https://eulersolve.org/papers/amr-022-1032/) treats gauges $t[\log\log(e^e/t)]^q$ for $q>1$ on compact subsets, with escape at unit radius there. The posted scope explicitly excludes exact equality with the entire exceptional set, the endpoint $q=1$ and a full classification. Corollary 7 uses Theorem C and also accounts for all additional directions.
+- [The earlier note on Fermant's principal star problem](https://github.com/LetianCheng-Math/fermant-scottish-book-189) concerns the size of discs contained in a star. It places obstructions on enough rays to bound an inradius. The present construction allows arbitrary null $F_\sigma$ sets, gives a criterion for the entire radius function and constructs a locally univalent projection on a single plane for a countable family.
+
+## How to check the arguments
+
+**Two different circles.** The exceptional set is in the circle of directions in the value plane. The capacity condition in Theorem B concerns the boundary of a Riemann parameter disc. A polar set in the latter circle is compatible with positive capacity of the exceptional directions.
+
+**Necessity in Theorem B.** Pulling a length element back through an injective inverse gives a square integrable density whenever the starting metric has finite area. The sum of the cutoff gradients has finite norm by Minkowski's inequality. Any excursion outside every compact set crosses every cutoff. One chord supplied by Lemma 1 therefore has compactly contained lift, a limit and a regular endpoint. A regular inverse at that endpoint alone would be insufficient. The radial continuation argument in Section 4 produces a complete one-sided neighbourhood before invoking reflection.
+
+**Real traces.** Approximation of boundary values without derivative control can introduce a fold. Approximation of the derivative alone can change a finite limiting value. Lemma 4 approximates its logarithm and fixes the integral over each integer interval. The limit has zero-free derivative on the whole plane. In Lemma 8, changing the two real traces also requires one complex constraint. The upper semicircle allows two independent real variations, even when the target intervals are collinear. The density argument for the differentials is on a graph with empty interior. The subsequent uniform approximation is on the thicker compact set.
+
+**Properness and parabolicity.** The potential of Lemma 3 tends to infinity at the deleted compact set. Only finitely many arcs can meet a bounded sublevel. Control at both ends of a half-plane is needed for the angular energy. If the two boundary profiles differed by a fixed nonzero amount at infinity, the energy could diverge. Equation (4) handles both ends of the radial integral. In the strip construction the common leading term of $V_0$ and $V_1$ is what makes the transverse energy finite. Scaling the disc potentials by summable factors bounds the total disc contribution. The linear height offsets bound the number of active strips.
+
+**First failure on a ray.** A regular seam point projects to the straight side of a radial slit. The open disc near that point projects locally to a strict half-neighbourhood. Points on the same straight ray approaching its first obstruction cannot enter that half-neighbourhood. The lift thus has no cluster point on the finished surface. In the plane coordinate it escapes to infinity. The argument works separately for each selected disc.
+
+**Theorem A versus Theorem C.** In A, the auxiliary cuts are drawn entirely inside the specified exceptional set. Every component is scheduled once for each index at which it occurs. In C, every auxiliary cut is chosen among previously infinite rays. Finite radii are kept exactly. Proposition 6 shows why one cannot drop the allowance for countably many new obstructions for an arbitrary radius profile.
+
+**Sharp limits.** A whole-plane star forces the inverse to be affine. Theorem D therefore requires proper stars. Disjointness concerns the images of the chosen branches in the source plane. It imposes no disjointness requirement on the stars in the value plane. No restriction on the function's order of growth, on its remaining inverse germs or on its full set of singular values is asserted.
+
+## Search scope
+
+Public literature, arXiv listings, GitHub search and branch snapshots were examined on 20 December 2026. The survey included 73 public repositories. It indexed file trees at 1,856 branch tips, including all listed heads of MathNotSlop, OpenAIAnthropicMathExtensions, We-Solve/research and several problem collections. Four large repositories were sampled by branch name. Text searches were selective and did not cover every file or earlier commit. The survey found no earlier complete claim matching Theorems A, B or D. Unindexed sources, alternate terminology and unpublished work remain possible.
