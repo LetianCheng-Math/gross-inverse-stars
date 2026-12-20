@@ -1,31 +1,30 @@
 # The inverse problem for Gross's star theorem
 
-**Letian Cheng** · Research draft · 20 December 2026
+**Letian Cheng** · Research draft · Revision 2 · 20 December 2026
 
-[Paper, 17 pages](paper.pdf) · [LaTeX source](paper.tex) · [Proof checks and related work](NOTES.md)
+[Paper, 19 pages](paper.pdf) · [LaTeX source](paper.tex) · [Proof checks and revision notes](NOTES.md)
 
-Start at a regular inverse of an entire function and continue it outwards along straight rays. Gross proved in 1918 that the directions on which this fails at finite distance have length zero. They also form an $F_\sigma$ set, a countable union of closed sets. [Kuramochi, 1963, p. 85](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/56040/JFSHIU_17_N3-4_084-095.pdf#page=3) asked how much further the plane case restricts this set.
+Start with a regular inverse branch at a point in the value plane. Continue it along each ray until the first obstruction. Gross proved in 1918 that, for a meromorphic function on the plane, the directions with a finite obstruction have length zero. They form an $F_\sigma$ set, a countable union of closed sets. [Kuramochi, 1963, p. 85](https://eprints.lib.hokudai.ac.jp/repo/huscap/all/56040/JFSHIU_17_N3-4_084-095.pdf#page=3) asked what further restrictions the plane imposes.
 
-The manuscript gives a proposed exact converse. **Every null $F_\sigma$ is the full exceptional set of an inverse germ of an entire function whose derivative never vanishes.** On each exceptional ray the inverse escapes to infinity at the first obstruction.
+The manuscript proposes an exact converse. **Every null $F_\sigma$ occurs as the full exceptional set, even for an entire function whose derivative never vanishes.** In the construction the inverse escapes to infinity on each of those rays at its first obstruction.
 
 ## What else can be prescribed?
 
 | Result | Statement | Pages |
 | --- | --- | --- |
-| Theorem A | Exact exceptional sets on the plane | 1, 9–11 |
-| Theorem B | A logarithmic capacity criterion characterises the whole radial continuation domain. It transfers inverse stars from parabolic surfaces to locally univalent entire functions | 2–8 |
-| Theorem C | Any positive lower semicontinuous radius function infinite almost everywhere can be realised after shortening it on a countable set of previously infinite rays | 2, 9–11 |
-| Proposition 6 | All exceptional rays can stop at radius one with no additional exceptions exactly when their closed set is polar | 12 |
-| Corollary 7 | Prescribed positive finite Hausdorff gauge measure, including the single iterated logarithm | 13 |
-| Theorem D | One locally univalent entire function can realise any countable list of admissible proper stars at selected inverse germs, even over the same value | 13–17 |
+| Theorem A | Exact exceptional sets in the plane | 1, 9–11 |
+| Theorem B | A capacity criterion for the entire radial continuation domain, including transfer from parabolic surfaces to locally univalent entire functions | 2–9 |
+| Theorem C | Given a positive lower semicontinuous profile infinite almost everywhere, shorten countably many radii. One can preserve the exact exceptional set or, separately, preserve all finite radii and confine new exceptions to a specified dense set | 2, 9–11 |
+| Proposition 6 | For a compact set, a common stopping radius and no additional exceptions are possible exactly when the set has logarithmic capacity zero | 12 |
+| Corollary 7 | Positive finite measure of the full exceptional set for prescribed Hausdorff gauges arbitrarily close to length | 13 |
+| Theorem D | A single locally univalent entire function can realise a countable list of admissible proper stars at selected inverse germs, even over the same value | 2, 13–16 |
+| Proposition 9 | A perfect polar set gives disc type with Stephenson's fixed logarithmic attachments. The same inverse star can occur in the plane with different attachments | 17–19 |
 
-For example, choose a countable dense set of directions and the middle-thirds Cantor set on a short arc. A single entire function can have two inverse germs at zero whose exceptional directions are exactly those two different sets. Their images in the source plane are disjoint.
+For example, take the middle-thirds Cantor set on a short arc. It is realisable as the exact set of exceptional directions. Requiring every one of those rays to stop at distance one, while all other rays continue forever, makes it impossible. This is why the two versions of Theorem C require separate constructions.
 
 ## Status
 
-These are unconditional mathematical arguments in a research draft. They await independent expert review. There is no formal verification or claim of certified priority.
-
-The distinction between an example of large dimension and exact prescription matters here. See [Nadi](https://arxiv.org/abs/2609.29797), [Ferudun](https://eulersolve.org/papers/amr-022-1032/) and the [scope note](NOTES.md#prior-work). The simultaneous theorem concerns selected germs. Other inverse germs can occur.
+The arguments use no conjectural inputs. This is a research draft awaiting independent specialist review. No formal verification or certified priority is claimed. The [revision notes](NOTES.md) explain the corrections to the [first version](https://github.com/LetianCheng-Math/gross-inverse-stars/tree/f2595c6ffb5363d10ddfb99ccb70c625ac576bc1), the scope of the appendix and the relationship to earlier work.
 
 ## Build the PDF
 

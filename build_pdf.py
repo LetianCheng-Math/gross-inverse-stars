@@ -1,4 +1,4 @@
-"""Build the 17-page draft with pdflatex, pypdf and ReportLab."""
+"""Build the paper with pdflatex, pypdf and ReportLab."""
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -36,10 +36,10 @@ def main():
                             "paper.tex"], cwd=ROOT, check=True)
         reader = PdfReader(Path(tmp) / "paper.pdf")
         pdf = PdfWriter(clone_from=reader)
-        assert len(pdf.pages) == 17
+        count = len(pdf.pages)
         for n, page in enumerate(pdf.pages, 1):
             box = page.mediabox
-            page.merge_page(footer(float(box.width), float(box.height), n, 17))
+            page.merge_page(footer(float(box.width), float(box.height), n, count))
         pdf.write(ROOT / "paper.pdf")
 
 
