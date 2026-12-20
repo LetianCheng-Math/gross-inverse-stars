@@ -31,6 +31,10 @@
 \newcommand{\vol}{\operatorname{area}}
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\hd}[1]{\par\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\scap}{\mathcal R}
+\newcommand{\arcsinh}{\operatorname{arsinh}}
 \newcommand{\ds}{\displaystyle}
 \newcommand{\avg}{\operatorname{av}}
 \newcommand{\mc}[1]{Theorem~\ref{#1}}
@@ -49,7 +53,7 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{5pt}
 \begin{center}
-{\small\bfseries\color{teal} COMPLEX ANALYSIS\qquad / \qquad RESEARCH DRAFT \quad / \quad REVISION 2\par}
+{\small\bfseries\color{teal} COMPLEX ANALYSIS\qquad / \qquad RESEARCH DRAFT \quad / \quad REVISION 3\par}
 \vspace{7pt}
 {\fontsize{22}{26}\selectfont\bfseries\color{ink}The inverse problem for Gross's star theorem\par}
 \vspace{7pt}
@@ -68,9 +72,9 @@ question of Kuramochi (1963). More generally, we characterise
 the possible radial domains by a logarithmic capacity condition on a
 Riemann parameter disc. A single locally univalent entire function can
 realise any countable family of admissible proper domains at selected
-inverse germs. The proof controls conformal type by varying the
-boundary parametrisations. For a perfect set of zero capacity we
-show that Stephenson's fixed attachments can give disc type.
+inverse germs. For Stephenson's fixed logarithmic attachments
+we give a criterion in terms of the complementary arcs, estimate the
+conformal radius, and obtain a sharp series test for symmetric Cantor sets.
 
 \section{Introduction}
 Let $f:S\to\widehat\C$ be nonconstant and meromorphic on a connected
@@ -175,6 +179,60 @@ Apply \mc{ma} to each set, then \mc{md}.
 A whole-plane star would give an injective entire inverse, hence an
 affine map, precluding any second germ. We make no claim about other germs.
 
+\subsection{The type problem for fixed attachments}
+In a second problem one prescribes the continuation beyond the sides
+as well. For a closed set $E$ of directions take the star with finite
+radii one on $E$ and no other exceptional directions. At the two sides
+of each exterior sector Stephenson [8, pp.~337--338] attaches specified
+halves of logarithmic covering surfaces. He asked which sets give plane
+type. Write $S_E$ for this surface, described precisely in
+Section~\ref{sfixed}. For $E=\varnothing$ take the plane.
+
+Each gap $I=(a,a+h)$ of the circle carries the parametrisation
+\[
+        \gamma_I(t)=\exp\!\left(i\left(a+
+          \frac{2h}{\pi}\arctan e^t\right)\right),\qquad t\in\R.
+\]
+For $B=\T$ or $\R$ set
+\[
+  [g]_B^2=\iint_{B^2}\frac{|g(z)-g(w)|^2}{|z-w|^2}\,|dz|\,|dw|.
+\]
+On real smooth functions $f$ supported in $\T\setminus E$ put
+\[
+  \QQ_E(f)=[f]_{\T}^2+\sum_I[f\circ\gamma_I]_{\R}^2,\qquad
+  m(f)=\frac{1}{2\pi}\int_\T f\,|dz|.
+\]
+Each test meets only finitely many gaps.
+
+\begin{main}[Fixed attachments]\label{me}
+For nonempty closed $E\subset\T$ the surface $S_E$ is conformally
+the plane if and only if there are tests $f$ with $m(f)=1$ and
+$\QQ_E(f)$ arbitrarily small. More precisely, if $\rho_E$ is the
+conformal radius at the base origin in the original plane coordinate,
+with value $\infty$ in plane type, then
+\[
+       \log \rho_E\ \asymp\ \scap(E):=
+       \sup_{f\ne0}\frac{|m(f)|^2}{\QQ_E(f)}
+\]
+with absolute constants and the empty supremum taken as zero.
+\end{main}
+
+Section~\ref{smatrix} gives an equivalent test by an increasing limit
+of finite matrix expressions in the gaps alone. The following case
+illustrates the threshold that this criterion detects.
+
+\begin{main}[Symmetric Cantor sets]\label{mf}
+Start with an arc of length $\ell_0\le1/8$. At each stage keep
+both end intervals of length $0<\ell_{n+1}\le\ell_n/4$ in each
+interval of length $\ell_n$. For the limit set $E$,
+\[
+        \log\rho_E\ \asymp\
+        \sum_{n\ge0}2^{-n}\log\!\big(1+\log(1/\ell_n)\big).
+\]
+The constants are absolute. In particular the fixed surface is of
+plane type exactly when this series diverges.
+\end{main}
+
 \subsection{Context and proof strategy}
 Kuramochi [2, pp.~84--85] realised separated unions of closed null sets on
 planar surfaces with null boundary and asked what happens on the plane.
@@ -197,10 +255,16 @@ strips. There is an additional complex integral constraint on each strip.
 
 To deduce Theorems~\ref{mc} and~\ref{ma} from \mc{mb} we partition the
 circle in logarithmic coordinates. We do not need a realisation theorem
-from [2]--[5]. The appendix compares our construction with the
-specific logarithmic attachments of Stephenson [8, pp.~337--338].
-It gives the same proper inverse star on surfaces of opposite conformal
-types.
+from [2]--[5]. The fixed problem uses a different argument. We flatten
+an entire exterior sector with its two attached half-planes, with
+distortion independent of the sector angle. This identifies the trace
+energy and relates Stephenson's model to Volkovyskii's surface
+$F^{(e)}$ [10, nos.~45, 113--114]. His one-sided criterion already
+gives the divergent direction of \mc{mf} via that comparison.
+His countable example already gives the obstruction to sufficiency of
+polarity in the earlier model. Section~\ref{scount} gives an independent
+proof of the example. Our general test and the converse series estimate
+do not use either result.
 
 Except in the simultaneous construction we translate the centre to
 $w_0=0$ and write $K(\Om)$ for $K(\Om,0)$. We write $C$ for positive
@@ -1065,194 +1129,680 @@ at every seam, as the incoming ray from the relevant centre is on the seam line.
 \end{proof}
 
 
-\appendix
-\section{Fixed logarithmic attachments}\label{app}
-Proposition~\ref{equal} permits a choice of the surface beyond the
-inverse star. Stephenson [8, pp.~337--338] asked when a specific
-surface is conformally the plane. He noted the necessity of zero
-capacity and asked in particular about its sufficiency. We give a
-negative answer to the sufficiency question.
+\section{The surface with fixed logarithmic attachments}\label{sfixed}
 
-Let $E$ be a nonempty perfect nowhere dense subset of the circle,
-contained in a short arc. We use angles and points of the circle
-interchangeably. Start with the star
+\subsection{The convention at limiting and isolated directions}
+Let $E$ be a nonempty compact set of directions. Begin with the open star
 \[
-    \Om_E=\D\ \cup\ \{r e^{i\theta}: r>0,\ e^{i\theta}\notin E\}.
+  \Om_E=\D\cup\{r\xi:r>0,\ \xi\in\T\setminus E\}.
 \]
-For each complementary gap take its two banks above radius one, one
-at each endpoint $b$. The bank is approached from within the gap.
-In Stephenson's construction one attaches along it half the universal
-cover of $\C\setminus\{e^{ib}\}$ cut along the outward ray. In coordinates
-this is a closed half-plane with boundary parameter $t\in\R$ and projection
+For each gap $I=(a,a+h)$ of $\T\setminus E$, use a real lift and write
+$w=e^{x+i(a+y)}$ on the exterior sector $x>0$, $0<y<h$.
+At each of the two banks $y=0,h$, with angle $b=a,a+h$ respectively,
+attach a closed half-plane projecting by
 \[
-              z\longmapsto e^{ib}(1+e^z),\qquad
-              r=1+e^t\quad\text{on the bank}.
+       z\longmapsto e^{ib}(1+e^z),\qquad
+       t=T(x):=\log(e^x-1)\quad\text{on its boundary}.
 \]
-Take the upper or lower half-plane so that the two interiors project
-locally to opposite sides. Only these banks are added to the open base.
-Indeed the gap endpoints are dense in $E$, and beyond radius one an
-angle in $E$ can border an open sector only at a gap endpoint.
+Use the lower half-plane at $y=0$ and the upper at $y=h$. They project
+locally to the side opposite the sector. These are halves of the universal
+cover of the plane punctured at the tip, cut along a lift of the outward
+ray. The two banks incident to an isolated direction use separate
+attachments. This applies also to the two ends of a single gap of
+length $2\pi$. The tips themselves are omitted.
 
-The projection supplies seam charts as in Section~\ref{sglue}. Denote the
-surface by $S_E$. It is simply connected. First retract the half-planes
-vertically to their banks. Next, at radius $r>1$ in a closed gap,
-move the angle a fraction $s\min(1,r-1)$ of the way to the gap midpoint,
-$0\le s\le1$, using a real lift of the gap. Fix points of modulus at
-most one. This is continuous, including at radius one, and for $s>0$
-the image is in the open star, which contracts radially. The projection
-is locally univalent. The inverse star at the base origin is exactly
-$\Om_E$, since a radius to $E$ has no endpoint on a bank or in the
-base, and an interior point of an attachment cannot be a limit of
-base points.
+For nowhere dense $E$ this describes the slit construction of [8,
+pp.~337--338]. The gap endpoints are dense in $E$, and beyond radius
+one an open sector can border an omitted ray only at a gap endpoint.
+For general closed $E$ we specify the convention explicitly by the star
+$\Om_E$ above. If $E$ contains an arc, this retains the prescribed missing
+directions also in the interior of the arc. An endpoint list by itself
+would lose that information. No set of positive length can give plane
+type with the prescribed star, by Gross's theorem.
 
-\begin{prop}\label{wings}
-There exists a compact perfect polar set $E$ such that $S_E$ is
-conformally the disc. The same $\Om_E$ is the inverse star of a
-locally univalent entire function.
+Seam charts are as in Section~\ref{sglue}. The surface is simply
+connected. First retract the half-planes vertically to their banks.
+At radius $r>1$ in a closed gap move the angle a fraction
+$s\min(1,r-1)$ of the way to the gap midpoint, $0\le s\le1$.
+Fix points of modulus at most one. This is continuous at radius one,
+and for $s>0$ takes the result into the star, which contracts radially.
+The projection is locally univalent and the star at the base origin is
+exactly $\Om_E$. A radius to $E$ has no endpoint in the base or on a
+bank, and no interior point of an attachment is a limit of base points.
+
+\subsection{Flattening a gap uniformly}\label{sflatten}
+Let $P_I$ denote the open sector with its two banks and both attached
+half-planes. Its boundary in the surface is the open arc $I$ at radius
+one. The issue is uniformity when $h$ tends to zero.
+
+\begin{lem}\label{flatten}
+There is a quasiconformal homeomorphism of $P_I$ onto a half-plane
+with absolute distortion bound, extending across the open boundary in
+the sense of boundary coordinates and sending $\gamma_I(t)$ to $t$
+on the line. The map and inverse are locally bi-Lipschitz up to that
+open arc.
+\end{lem}
+
+\begin{proof}
+Work first in the open half-strip. The conformal coordinate
+\[
+       u+iv=\log\sinh\!\left(\frac{\pi}{h}(x+iy)\right)-i\pi/2
+\]
+maps it to $|v|<\pi/2$ slit along $v=0,\ u\le0$. Indeed
+$\sinh$ maps the scaled half-strip to the upper half-plane slit from
+$0$ to $i$. This also follows from the quadratic equation for the
+exponential, whose two roots have product $-1$, with exactly one of
+modulus greater than one off the slit. On the banks
+$u=\log\sinh(\pi x/h)$ and $v=\mp\pi/2$.
+
+Set $c=h/\pi$ and
+\[
+   x(u)=c\arcsinh(e^u),\qquad A(u)=T(x(u))-T(x(0)).
+\]
+This increasing diffeomorphism of $\R$ satisfies $A(0)=0$ and
+\[
+ A'=\frac{x'}{1-e^{-x}},\qquad
+ \frac{A''}{A'}=\frac1{1+e^{2u}}-\frac{x'}{e^x-1},\qquad
+ 0<x'=c\tanh(x/c)\le x.
+\]
+Thus $|A''/A'|\le1$, $A'\le 1+x'$ (use $1/(e^x-1)\le1/x$)
+and $x'\le c\le2$. For $u\le0$ we also have $A'\asymp1$,
+since $\tanh v/v$ is bounded below on $0\le v\le\arcsinh 1$.
+
+On the slit strip use the map
+\[
+                   (u,v)\longmapsto(A(u),v A'(u)).
+\]
+Its derivative is a positive scalar times a shear with off-diagonal
+entry of magnitude at most $\pi/2$. The boundaries become the graphs
+$Y=\pm B(X)$, where $B(A(u))=(\pi/2)A'(u)$ and $|B'|\le\pi/2$.
+On the attached half-planes translate $t$ by $-T(x(0))$ to get $X$,
+and add $\pm B(X)$ to the imaginary coordinate. These shears match the
+two traces and fill out the plane slit along the negative real axis,
+including the omission of its tip. All maps are locally bi-Lipschitz
+on the two sides of each seam with matching values. They therefore
+give a quasiconformal map across the seams with the same uniform bound.
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.91cm,font=\small]
+ \fill[teal!11] (0,-.72) rectangle (2.9,.72);
+ \draw[teal,thick] (2.9,.72)--(0,.72) (0,-.72)--(2.9,-.72);
+ \draw[brick,very thick] (0,-.72)--(0,.72);
+ \fill[brick] (0,0) circle (1.7pt);
+ \node[ink] at (1.45,0) {$x>0$};
+ \node[muted] at (1.45,1.08) {$y=h$};
+ \node[muted] at (1.45,-1.08) {$y=0$};
+ \draw[ink,->] (3.08,0)--(4.1,0);
+ \fill[teal!11] (4.34,-.72) rectangle (7.89,.72);
+ \draw[teal,thick] (4.34,.72)--(7.89,.72) (4.34,-.72)--(7.89,-.72);
+ \draw[brick,very thick] (4.34,0)--(6.35,0);
+ \fill[brick] (6.35,0) circle (1.7pt);
+ \node[muted] at (6.12,1.08) {$v=\pi/2$};
+ \node[muted] at (6.12,-1.08) {$v=-\pi/2$};
+ \draw[ink,->] (8.11,0)--(9.12,0);
+ \begin{scope}[shift={(9.35,0)}]
+ \fill[ink!5] (0,-1.3) rectangle (3.87,1.3);
+ \fill[teal!13] (0,.77)..controls (2,.77) and (2.1,.28)..(3.87,.28)
+     --(3.87,-.28)..controls (2.1,-.28) and (2,-.77)..(0,-.77)--cycle;
+ \foreach \s in {-1,1}{
+ \draw[teal,thick] (0,\s*.77)..controls (2,\s*.77) and (2.1,\s*.28)..(3.87,\s*.28);}
+ \draw[brick,very thick] (0,0)--(2,0);
+ \fill[brick] (2,0) circle (1.7pt);
+ \node[muted] at (2.33,.96) {upper end};
+ \node[muted] at (2.33,-.96) {lower end};
+ \end{scope}
+\end{tikzpicture}
+\par{\small\color{muted}The gap arc becomes the two sides of the red slit.
+The marked midpoint goes to its tip. The two attached half-planes
+fill the regions beyond the curved boundaries.}
+\end{center}
+
+Take the principal square root into the right half-plane. The signed
+imaginary coordinate on its boundary, evaluated at $\gamma_I(t)$, is
+\[
+       b(t)=\operatorname{sgn}(t)
+             \sqrt{-A(-\log\cosh t)} .
+\]
+Here $\sin(\pi y/h)=1/\cosh t$ on the boundary. For $t>0$,
+\[
+     \frac{t b'(t)}{b(t)}
+       =\frac{t\tanh t\,A'(-\log\cosh t)}
+                    {2[-A(-\log\cosh t)]}\asymp1 ,
+\]
+because $\log\cosh t\asymp t\tanh t$. Hence the radial map of the
+right half-plane taking radius $r$ to $b(r)$ is uniformly
+quasiconformal, by the ratio of its radial and tangential stretches.
+Compose with its inverse and rotate to give the stated boundary
+coordinate. At the midpoint of $I$ the initial slit coordinate has
+a double zero. The real change $(u,v)\mapsto(A(u),vA'(u))$ has
+invertible derivative there, so its modulus is comparable to the
+squared distance to the midpoint. The derivative of the square root
+cancels the simple zero of the first derivative. Thus the two stretches
+of the composite stay bounded above and below locally, also at this
+point. The radial correction is locally bi-Lipschitz there since
+$b(r)\asymp r$ near zero and $rb'/b\asymp1$.
+\end{proof}
+
+
+\subsection{Trace energy and the conformal radius}\label{strace}
+We record two energy facts, including their normalisations. Write
+$\en(u,v)=\int\nabla u\cdot\nabla v$.
+
+\begin{lem}\label{traces}
+For a smooth test $f$ as in \mc{me},
+\[
+  \inf\{\en(u): u\text{ compactly supported and locally Lipschitz on }
+                  S_E,\ u|_{\T\setminus E}=f\}\asymp\QQ_E(f).        \tag{10}
+\]
+The constants are independent of $E$.
+\end{lem}
+
+\begin{proof}
+On a disc or half-plane the minimum Dirichlet energy of an extension
+of boundary data $g$ is $[g]^2/(2\pi)$, attained by the harmonic
+extension. On the circle, both sides are
+$2\pi\sum_{k\in\mathbb Z}|k||\widehat g(k)|^2$ by Fourier expansion,
+using $\int_0^{2\pi}|(e^{ikt}-1)/(e^{it}-1)|^2\dc t=2\pi|k|$.
+The half-plane follows by a fractional linear map, which preserves
+the double-integral kernel including both differentials.
+The minimality follows by orthogonality to zero-trace functions.
+
+A compact subset of $S_E$ meets the base and its open boundary arcs
+only away from $E$. Indeed a sequence of base points tending to a missing point of
+$E$ cannot converge anywhere on the surface. The only extra boundary
+of the base within $S_E$ consists of the open gaps. The same compactness
+argument, or a finite cover by charts, shows that a compact set meets
+only finitely many exterior pieces. Thus a smooth compactly supported
+function has a smooth trace supported off $E$. The lower bound in
+(10) follows on applying the minimum principle in the disc and, via
+Lemma~\ref{flatten}, in each exterior piece. A $K$-quasiconformal
+change of coordinates multiplies energy by a factor between $1/K$
+and $K$, by change of variables and the stretch ratio.
+
+For the upper bound extend harmonically in the disc and the flattened
+half-planes, taking zero on pieces with zero trace. Only finitely many
+extensions are nonzero. In the disc the extension is smooth up to
+the circle and vanishes on a relative neighbourhood of $E$ on the
+circle. Cut it off within distance $2\epsilon$ of $E$, to zero within
+distance $\epsilon$. The function is $O(\epsilon)$ there and the
+area is $O(\epsilon)$, so the energy error tends to zero. On the
+half-planes the Poisson extensions of compact smooth traces are
+$O(1/|z|)$ at infinity, directly from the Poisson kernel. Cut off on
+$R<|z|<2R$ and let $R\to\infty$. Both cutoffs preserve all traces
+for sufficiently small $\epsilon$ and sufficiently large $R$.
+The extensions now glue to compactly supported, locally Lipschitz
+functions by the boundary assertion of Lemma~\ref{flatten}.
+\end{proof}
+
+\begin{lem}\label{radius}
+For a disc type $S_E$ let $\Phi:S_E\to\D$ be conformal with
+$\Phi(0)=0$ and put $\rho_E=1/|\Phi'(0)|$ in the base coordinate.
+For compactly supported smooth real $u$ let $m_u$ be the mean of its
+trace on the circle, extended by zero on $E$. Then
+\[
+        \sup_{\en(u)>0}\frac{m_u^2}{\en(u)}
+                 =\frac{\log\rho_E}{2\pi}.                         \tag{11}
+\]
+In plane type this supremum is infinite.
+\end{lem}
+
+\begin{proof}
+In plane type use cutoffs between zero and one equal to one on
+$|w|\le1/2$, with energy tending to zero. The radial Cauchy--Schwarz
+estimate on $1/2<|w|<1$ gives
+$|m_u-1|^2\le(\log 2)\en(u)/(2\pi)$.
+
+In disc type write $G=-\log|\Phi|$ and $G_0=-\log|w|$ in the open
+base disc, extended by zero elsewhere for $G_0$. Set $V=G-G_0$.
+It is harmonic throughout the base with $V(0)=\log\rho_E$.
+It has finite energy and belongs to the energy closure of smooth
+compactly supported functions. Indeed replace $G,G_0$ by
+$(G-\epsilon)_+,(G_0-\epsilon)_+$ before subtracting. Both supports
+are compact, the singularities cancel near zero and the two discarded
+energy bands cost $2\pi\epsilon$ each. Smooth locally in finitely
+many charts by a partition of unity.
+
+Integration by parts, or integration along radii in each disc, gives
+\[
+                  \en(V,u)=2\pi m_u.
+\]
+To compute the norm, $\en(G_0,V)=0$ by the constant circular means
+of $V$ in the base. Also $\en(G,V)=2\pi V(0)$ in the $\Phi$ coordinate.
+For the latter identity the outer circular mean of $V$ tends to zero,
+since $0\le V\le G$ by Schwarz's lemma on the base. These pairings
+are absolutely convergent near the pole by smoothness of $V$ and
+away from it by finite energy. Thus $\en(V)=2\pi\log\rho_E$.
+Cauchy--Schwarz and approximation of $V$ in energy give (11), including
+the case $V=0$.
+\end{proof}
+
+\begin{proof}[Proof of \mc{me}]
+The lower estimate for extension energy in (10) bounds the supremum
+in (11) from above by $C\scap(E)$. For the reverse bound, extend each
+smooth test using the upper estimate in (10). Compactly supported
+locally Lipschitz extensions can be smoothed uniformly and in energy
+in a fixed compact neighbourhood of their support. Their trace means
+therefore converge as well. Apply Lemma~\ref{radius}.
+\end{proof}
+
+\subsection{A test with finite matrices}\label{smatrix}
+List the gaps in order of nonincreasing length, breaking ties arbitrarily.
+At step $N$ take the first $N$ gaps, or all if there are fewer.
+On each use the piecewise linear hat functions in the $t$ coordinate
+on $[-N,N]$ of mesh $2^{-N}$, with zero endpoint values. Extend each
+hat by zero elsewhere on the circle. For this list $h_1,\ldots,h_d$
+form the positive definite matrix and column
+\[
+  M_{ij}=\tfrac14\big(\QQ_E(h_i+h_j)-\QQ_E(h_i-h_j)\big),
+  \qquad b_i=m(h_i).
+\]
+All entries use only the specified arcs and the circle. The first term
+in $\QQ_E$ vanishes only on constants, and a nonzero constant cannot
+be a combination of these hats. With zero for the empty matrix,
+\[
+                 b^{\mathsf T}M^{-1}b\ \uparrow\ \scap(E).           \tag{12}
+\]
+Indeed this expression is the supremum of the quotient on the finite
+span by Cauchy--Schwarz. The spans are nested. Any fixed smooth test
+uses finitely many bounded coordinate intervals, on which linear
+interpolation converges in $H^1$, hence in both trace seminorms and in
+mean. Conversely one may smooth any fixed combination within those
+gaps in the same norm. Here $H^1$ controls the half-order seminorm by
+the Fourier formula or the fundamental theorem of calculus.
+This gives a criterion with no reference to a uniformising map or a
+function on a surface.
+
+The same argument permits compactly supported Lipschitz tests in
+\mc{me}. Another consequence is invariance of type under bi-Lipschitz
+changes of angle. Indeed $\gamma_I^{-1}$ has angular derivative
+$(\pi/h)/\sin(\pi y/h)$, comparable to the reciprocal of distance to
+the nearer endpoint. A bi-Lipschitz change of angle thus induces
+uniformly bi-Lipschitz changes on the corresponding lines.
+Both seminorms are comparable by substitution. For plane type the
+normalised tests tend to one in $L^2(\T)$, by the circle seminorm
+and the mean constraint, so their transported means tend to one.
+
+\subsection{Comparison with Volkovyskii}\label{svol}
+Volkovyskii [10, no.~45, pp.~70--71] attached one logarithmic end
+to the unit disc along each gap of a closed null set. This gives his
+surface $F^{(e)}$. The end at an arc from $\alpha$ to $\beta$ is half
+the logarithmic covering for $(w-\alpha)/(w-\beta)$ cut along
+the arc. Its boundary coordinate up to translation and sign is
+\[
+             \lambda_I(y)=\log\frac{\sin(y/2)}{\sin((h-y)/2)} .
+\]
+For $0<h\le\pi$ its derivative
+\[
+ \frac{\sin(h/2)}{2\sin(y/2)\sin((h-y)/2)}
+       \asymp \frac1y+\frac1{h-y}
+\]
+is uniformly comparable to the derivative of the angular inverse
+of $\gamma_I$. For the at most one gap longer than $\pi$
+the same comparison holds with constants depending on its length,
+provided $h<2\pi$.
+
+Consequently, for every closed null set with at least two points, the
+two surfaces are quasiconformally equivalent by a map fixing the base
+disc. On each flattened half-plane extend the increasing bi-Lipschitz
+boundary change by keeping the normal coordinate unchanged, choosing
+the half-plane orientations consistently. The maps glue along the open
+arcs and the bound is uniform for this set. There is no gluing across
+the missing points of $E$. In particular (12) also tests the type of
+$F^{(e)}$. Equivalently one can use $\lambda_I$ in the trace calculation
+for that surface, directly in half-plane coordinates.
+
+
+\section{The sharp series test}\label{scantor}
+We prove the two bounds in \mc{mf} separately. Put $U_n=1+\log(1/\ell_n)$,
+$L_n=\log(\ell_n/\ell_{n+1})$, and let $\mathcal I_n$ be the $2^n$
+intervals at stage $n$. Write $d(\theta)$ for angular distance to $E$.
+
+\subsection{A lower bound for the conformal radius}
+In Volkovyskii's notation [10, no.~45, Theorem~17], $d_m$ is the
+largest remaining interval after removing the $m$ largest gaps.
+Here $d_{2^n}=\ell_n$. Taking indices $2^{2j}$ satisfies his spacing
+condition (19) since $\ell_{n+2}\le\ell_n/16$. With
+$u_n=\log(1/\ell_n)$ his series (20) becomes
+$\sum_j 4^{-j}\log(u_{2j+2}/u_{2j})$ up to a constant factor.
+Grouping consecutive increments of $\log u_n$ shows that this
+diverges exactly when the series in \mc{mf} does. Thus the implication
+from divergence to plane type also follows from [10] by
+Section~\ref{svol}. We prove quantitative bounds directly.
+
+\begin{proof}[Lower bound in \mc{mf}]
+For a Lipschitz function $v:[0,\infty)\to[0,1]$ vanishing near zero
+and equal to one for $s\ge1$, take $f(e^{i\theta})=v(d(\theta))$.
+Write $\ell_{-1}=1$ for the outer scale. Independently of the ratios
+of successive lengths we have
+\[
+     \QQ_E(f)\le C\sum_{n\ge-1}2^{\max(n,0)}
+        \int_{\ell_{n+1}}^{\ell_n}
+         s(1+\log(1/s))\,|v'(s)|^2\dc s.                          \tag{13}
+\]
+To see this first extend into the disc by
+$v(d(\theta)+x)$ in $w=e^{-x+i\theta}$, $x\ge0$, with value one
+at the origin. The squared gradient in these coordinates is at
+most $2|v'(d+x)|^2$. When $\ell_{n+1}\le s\le\ell_n$, the angular
+$s$-neighbourhood of $E$ has length at most $C2^ns$, by covering
+with the $2^{n+1}$ intervals of length $\ell_{n+1}$ enlarged by $s$.
+This works also for $n=-1$, with just the initial interval.
+This bounds the circle term in (13).
+
+On a gap of length $h$, the data on the line are even with
+$g(t)=v((2h/\pi)\arctan e^{-t})$ for $t\ge0$. The radial extension
+$g(|z|)$ in a half-plane has energy $\pi\int_0^\infty t|g'(t)|^2\dc t$.
+For $s=(2h/\pi)\arctan e^{-t}$ we have $|ds/dt|\le Cs$ and
+$t\le C\log(h/s)$. Thus this gap costs at most
+\[
+                 C\int_0^{h/2}s\log(h/s)|v'(s)|^2\dc s .
+\]
+Only gaps of length at least $2s$ occur at scale $s$. For
+$\ell_{n+1}\le s\le\ell_n$ there are at most $2^{n+1}$ of them,
+including the exterior gap. This proves (13).
+
+Let $w(s)=2^{\max(n,0)}s(1+\log(1/s))$ on $(\ell_{n+1},\ell_n]$. Then
+\[
+   \int_{\ell_N}^{1}\frac{\dc s}{w(s)}
+   =\log U_0+\sum_{n=0}^{N-1}2^{-n}\log(U_{n+1}/U_n)=:R_N .
+\]
+Summing nonnegative increments gives
+$\sum_{n\ge0}2^{-n}\log U_n=\log U_0+\lim_N R_N$.
+Take $v_N=0$ up to $\ell_N$, then $v_N'=1/(R_N w)$ up to $1$
+and $v_N=1$ thereafter. The bound in (13) is $C/R_N$ and the means
+stay bounded below by an absolute constant from the middle of the
+exterior gap. Apply \mc{me} and let $N\to\infty$.
+\end{proof}
+
+\subsection{The matching upper bound}
+One estimate for real-line traces accounts for the second logarithm.
+
+\begin{lem}\label{logchain}
+Let two probability densities be supported on intervals of length
+at most $C_0$ with centres at distance $D$, with both densities
+bounded by $C_0$. For the corresponding means $B_1,B_2$ of $g$,
+\[
+       |B_1-B_2|^2\le C(1+\log(1+D))[g]_\R^2 ,
+\]
+where $C$ depends only on $C_0$.
+\end{lem}
+
+\begin{proof}
+Enlarge $C_0$ to at least one. For the left interval with centre $c$
+compare its mean to ordinary averages on the successive intervals
+$[c-2^{k+1}C_0,c-2^kC_0]$, $k=0,\ldots,K$, stopping when
+$2^KC_0\ge D+C_0$. Use the reflected construction on the right.
+Compare the two last averages. For every comparison Jensen bounds the
+square of the difference by a constant times the trace integral on
+the product of the two intervals. Indeed their joint diameter is at
+most a constant times their scale, and both densities are bounded
+by a constant divided by that scale. The products have bounded
+overlap, including the first and last comparisons. Cauchy--Schwarz
+over $O(1+\log(1+D))$ comparisons proves the assertion.
+\end{proof}
+
+\begin{proof}[Upper bound in \mc{mf}]
+Assume the series converges. For a test $f$ let $A_I$ be its angular
+mean on $I\in\mathcal I_n$. For a child $J$ of $I$, write $r=\ell_n$,
+$s=\ell_{n+1}$, and $G$ for the middle gap of $I$, of length
+$r-2s\ge r/2$. From the endpoint adjacent to $J$, take two intervals
+inside $G$ at distances $[q/8,q/4]$, for $q=r,s$.
+Denote their means by $B_r,B_s$. Jensen gives
+\[
+  |A_I-B_r|^2+|A_J-B_s|^2\le
+      C\int_I\int_G
+        \frac{|f(z)-f(w)|^2}{|z-w|^2}\,|dw|\,|dz| .
+\]
+For the second comparison use the diameter bound $5s/4$ on the
+child together with its nearby interval, before enlarging the
+integration region. These integrals have bounded multiplicity
+\emph{over all levels}, since the second variable belongs to a unique
+middle gap and each gap has just two children adjacent to it.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[teal!10] (0,0) rectangle (2.3,.34);
+ \fill[ink!6] (2.3,0) rectangle (9.7,.34);
+ \fill[teal!10] (9.7,0) rectangle (12,.34);
+ \draw[teal,very thick] (0,0)--(2.3,0) (9.7,0)--(12,0);
+ \draw[muted] (2.3,0)--(9.7,0);
+ \draw[brick,line width=2.9pt] (2.5875,0)--(2.875,0) (3.8,0)--(5.3,0);
+ \foreach \x in {0,2.3,9.7,12}{\draw[teal] (\x,-.10)--(\x,.37);}
+ \draw[muted,|<->|] (0,.78)--(12,.78)node[above,midway] {$I\ \ (r)$};
+ \node[teal] at (1.15,.18) {$J$};
+ \node[muted] at (7.17,.17) {$G$};
+ \draw[brick,thin] (2.73,-.08)--(2.73,-.48)node[below]{$B_s$};
+ \draw[brick,thin] (4.55,-.08)--(4.55,-.48)node[below]{$B_r$};
+ \draw[muted,|<->|] (0,-.4)--(2.3,-.4)node[below,midway]{$s$};
+\end{tikzpicture}
+\par{\small\color{muted}Both intermediate means use a single gap, at
+distances comparable to the child and parent scales.}
+\end{center}
+
+In the line coordinate of $G$ these auxiliary intervals have bounded
+length and bounded normalised densities, since the derivative of the
+inverse coordinate is comparable to $1/q$ there. Their separation is
+at most $C(1+L_n)$ by integration of that derivative between them.
+Lemma~\ref{logchain} gives
+\[
+ |B_r-B_s|^2\le C D_n[f\circ\gamma_G]_\R^2,\qquad
+             D_n=1+\log(1+L_n).
+\]
+Combining the estimates gives, with the inner sum over parent-child
+pairs at level $n$,
+\[
+   \sum_{n\ge0}\frac1{D_n}\sum_{I\to J}|A_I-A_J|^2
+                   \le C\QQ_E(f).                                  \tag{14}
+\]
+Set $a_n=2^{-n}\sum_{I\in\mathcal I_n}A_I$. Eventually $a_n=0$
+since $f$ vanishes near $E$. Each parent appears twice, so
+$2^{n+1}|a_{n+1}-a_n|^2\le\sum_{I\to J}|A_I-A_J|^2$.
+Telescoping and using (14) yields
+\[
+            |a_0|^2\le C\QQ_E(f)\sum_{n\ge0}2^{-n}D_n .
+\]
+Since $1+L_n\le U_{n+1}$, the sum on the right is bounded by a
+constant times the series of \mc{mf}.
+
+To control the initial scale uniformly, compare $a_0$ with the mean
+on the part of the exterior gap at distances $[\ell_0/8,\ell_0/4]$
+from one endpoint, at squared cost $C\QQ_E(f)$ as above. Compare that
+mean with the mean on the middle third of this gap. The line-coordinate
+separation is $O(U_0)$ with bounded densities and interval lengths.
+Thus Lemma~\ref{logchain} gives squared cost at most
+$C(1+\log U_0)\QQ_E(f)$. The last mean differs from $m(f)$ at
+squared cost $C\QQ_E(f)$ since this third has length bounded below.
+Combining the three comparisons and using $\ell_0\le1/8$ proves the
+upper bound by \mc{me}.
+\end{proof}
+
+\subsection{Two thresholds}
+In the same family, ordinary polarity of $E$ is equivalent to
+$\sum_n 2^{-n}U_n=\infty$. Indeed the kernel $\log(4/|\zeta-\eta|)$
+for two points is within an additive constant of $U_k$ at their deepest
+common level $k$, since the middle gap has length at least $\ell_k/2$.
+For independent samples from any probability the chance of agreement
+through level $n$ is at least $2^{-n}$ by Cauchy--Schwarz, with equality
+for the fair binary probability. Sum the increments of $U_n$ times
+these probabilities, allowing infinite values on the diagonal.
+
+Applying the same increment argument to $\log U_n$ gives the
+equivalent form of \mc{mf}
+\[
+  \log\rho_E\asymp
+    \inf_{\mu\in\mathcal P(E)}
+      \iint\log\!\left(1+\log\frac4{|\zeta-\eta|}\right)
+          \dc\mu(\zeta)\dc\mu(\eta),
+\]
+where $\mathcal P(E)$ denotes the probability measures on $E$.
+The estimate here concerns this Cantor family. Section~\ref{scount}
+shows why it cannot hold for all compact sets.
+
+For instance $\ell_n=\exp(-4\cdot2^n)$ gives a perfect polar set
+of disc type in Stephenson's construction. Proposition~\ref{equal}
+and \mc{mb} give a plane realisation of its very same inverse star.
+More sharply, for $p>0$ set $\ell_n=\exp(-\exp(A2^{pn}))$, choosing
+$A$ large enough for the initial size and ratio bounds. All these sets
+are polar. The fixed construction has plane type exactly for $p\ge1$.
+
+
+\section{A countable example and the role of the gaps}\label{scount}
+Volkovyskii [10, no.~114, p.~165] gave a hyperbolic example in the
+upper half-plane model with a logarithmic end over $(-\infty,0)$
+and one over each $(n,n+1)$, $n\ge0$. In view of Section~\ref{svol}
+the same countable compact set, transferred to the circle, gives disc
+type for Stephenson's surface. In particular ordinary polarity is
+insufficient. The observation in [8, p.~338] about obtaining countable
+examples of plane type cannot be applied to every countable set.
+We give a direct proof using the trace criterion. The proof
+detects an obstruction produced by the different arrangements of
+gaps on the two sides of the accumulation point.
+
+\begin{prop}\label{count}
+Let $E$ be the image of $\{0,1,2,\ldots\}\cup\{\infty\}$ under a
+fractional linear map of the upper half-plane onto the disc.
+Then $S_E$ has disc type.
 \end{prop}
 
 \begin{proof}
-Put $\ell_n=\exp(-4\cdot 2^n)$ for $n\ge0$. Start with the angular
-interval $[1,1+\ell_0]$. In each interval of length $\ell_n$ keep the
-two closed end intervals of length $\ell_{n+1}=\ell_n^2$ and let $E$
-be the limit set. Write $\mathcal I_n$ for the $2^n$ intervals at level
-$n$. Any probability $\mu$ on $E$ has infinite logarithmic energy.
-Indeed for two independent samples $\zeta,\eta$ let $D_n$ be the
-event that they lie in the same level $n$ interval. Then
+Use the real line to write a compactly supported test $f$ off the
+integers in the indicated set. By Section~\ref{svol} we can compute
+the trace energy $Q$ using $[f]_\R^2$ and one line seminorm for each
+gap in the coordinates
 \[
-  \Pr(D_n)=\sum_{I\in\mathcal I_n}\mu(I)^2\ge 2^{-n},
-  \qquad
-  \log\frac4{|\zeta-\eta|}\ \ge\ \sum_{n\ge1}2^n\mathbf1_{D_n}.
+    \log(-x)\quad (x<0),\qquad
+    \log\frac{x-n}{n+1-x}\quad(n<x<n+1).
 \]
-For the second inequality use the deepest common interval and the
-chord bound $|\zeta-\eta|\le\ell_n$ there. On the diagonal both
-sides are infinite. Taking expectations proves polarity.
-Proposition~\ref{equal} and \mc{mb} give the entire realisation.
+Indeed a fractional linear change of the base adds only a constant
+to a logarithmic cross-ratio coordinate, up to sign. Write $J_k=[2^k,2^{k+1}]$
+and, for $n,k\ge0$, take the averages
+\[
+    X_{n,k}=\avg_{t\in J_k} f(n+2^{-t}),\qquad
+    Y_{n,k}=\avg_{t\in J_k} f(n+1-2^{-t}).
+\]
+They vanish outside a finite part of the integer quadrant.
 
-\hd{Comparing averages.}
-For a smooth real function $u$ of compact support on $S_E$ write
-$\en_D(u)$ for its Dirichlet integral on a region $D$.
-Use $x=\log|w|$ and $\theta=\arg w$ on the base. For $I\in\mathcal I_n$
-of length $r=\ell_n$ let $A_I$ denote the mean of $u$ in
-$dx\dc\theta$ over
+\hd{The grid estimate.}
+We claim
 \[
-                         (-2r,-r)\times I^\circ .
+ \sum_{n,k\ge0}\big(|X_{n,k+1}-X_{n,k}|^2+
+                     |X_{n+1,k}-X_{n,k}|^2\big)\le C Q.           \tag{15}
 \]
-Given a child $J$ of length $s=r^2$, let $b$ be its endpoint facing
-the gap between the two children. Write $y=\pm(\theta-b)$, positive into
-this gap. For $q=r,s$ let $T_{b,q}$ be the average of $u$ on the bank
-over $q/4\le x\le q/2$, taken with respect to
-$t=\log(e^x-1)$. Let $P_{b,q}$ be the patch corresponding, in
-$(X,Y)=(x/q,y/q)$, to the fixed polygon
-\[
- P=\big((-3,0)\times(-2,2)\big)\ \cup\
-   \big((-2,1)\times(0,1/2)\big).
-\]
-This is in the base since the gap length $r-2s$ exceeds $r/2$.
-In the respective coordinates the two averaging rectangles have area
-one, lie in $P$, and have $Y$-ranges $(-s/r,1-s/r)$ and $(-1,0)$.
-On the bank segment $1/4\le X\le1/2$ we have
-$2\le dt/dX=q/(1-e^{-qX})\le8$. Thus
-\[
- |A_I-T_{b,r}|^2\le C\en_{P_{b,r}}(u),\qquad
- |A_J-T_{b,s}|^2\le C\en_{P_{b,s}}(u).                            \tag{10}
-\]
-Indeed subtract the mean on $P$ and apply the Poincar\'e inequality
-on this fixed connected Lipschitz domain. The squared boundary norm
-on the segment is bounded by a constant times the sum of the squared
-interior norm and the energy, by integrating the fundamental theorem
-of calculus in the $Y$ direction and using Cauchy--Schwarz. For instance for $v$ on $P$ and
-$1/4\le X\le1/2$ one has
-\[
- |v(X,0)|^2\le 4\int_0^{1/2}|v(X,Y)|^2\dc Y+
-                   \int_0^{1/2}|\partial_Y v(X,Y)|^2\dc Y.
-\]
-Apply this with $v$ the mean-subtracted function. The normalised boundary
-weights are bounded and the energy is unchanged by the coordinate scaling.
+In the $(n,n+1)$ line coordinate the two parametrisations are
+$\mp\log(2^t-1)$ with absolute derivatives between $\log 2$ and
+$2\log 2$. The two means at level $k$ thus have densities at most
+$C2^{-k}$ on intervals of joint diameter $O(2^k)$, also after including
+the next level. Jensen on the corresponding products, disjoint up
+to bounded overlap as $k$ varies, controls the vertical differences
+and $X_{n,k}-Y_{n,k}$ by the gap terms.
 
-\begin{center}
-\begin{tikzpicture}[x=.76cm,y=.76cm,font=\small]
- \foreach \offset/\lab in {0/r,8/s}{
-  \begin{scope}[shift={(\offset,0)}]
-   \filldraw[fill=ink!5,draw=ink!80] (-3,-2)--(0,-2)--(0,0)--(1,0)--(1,.5)--(0,.5)--(0,2)--(-3,2)--cycle;
-   \draw[dashed,muted!75] (-3,0)--(0,0) (0,0)--(0,.5);
-   \draw[line width=2pt,brick] (.25,0)--(.5,0);
-   \draw[brick,thin] (.375,-.05)--(.82,-.83)node[below] {$T_{b,\lab}$};
-   \node[ink] at (-1.5,1.54) {$q=\lab$};
-   \node[muted] at (-1.5,-1.55) {$P$};
-  \end{scope}
- }
- \filldraw[draw=teal,fill=teal!18] (-2,-.0183) rectangle (-1,.9817);
- \node[teal] at (-1.5,.48) {$A_I$};
- \filldraw[draw=teal,fill=teal!18] (6,-1) rectangle (7,0);
- \node[teal] at (6.5,-.5) {$A_J$};
- \draw[->,muted] (2.65,-.1)--(3.84,-.1)node[right] {$X$};
- \draw[->,muted] (2.65,-.1)--(2.65,1.09)node[above] {$Y$};
-\end{tikzpicture}
-\par{\small\color{muted}The two scalings of the patch at the first gap.
-The red segment lies on the same bank at different radii.}
-\end{center}
-
-\hd{Using the half-plane.}
-Let $H_b$ be the attached half-plane. In its boundary coordinate the
-two intervals have lengths in $[1/2,2]$ and centres $\log q+O(1)$.
-For two such intervals with centres at distance $L$ the means differ by
-at most
+To compare $Y_{n,k}$ with $X_{n+1,k}$, use the base term across
+$n+1$. In coordinates $n+1-2^{-t}$ and $n+1+2^{-v}$ its kernel with
+the two Jacobians is
 \[
-                 C(1+\log(2+L))\,\en_{H_b}(u)^{1/2}.
+             (\log 2)^2\frac{2^{-t-v}}{(2^{-t}+2^{-v})^2}.
 \]
-To see this, compare each mean to the area mean on a square in $H_b$
-having that interval as one edge. The preceding trace and Poincar\'e
-argument applies on a unit square by scaling. Double each square about
-the midpoint of its boundary edge until its side first exceeds $2+L$.
-The difference between means at successive scales is bounded by
-$C\en_{H_b}(u)^{1/2}$ by Poincar\'e on the larger square and the fixed
-area ratio. The last two squares fit in one square of comparable size,
-so a final pair of comparisons proves the bound. Here
-$L\le|\log(s/r)|+C=4\cdot2^n+C$, whence
-\[
-              |T_{b,r}-T_{b,s}|^2\le C(n+1)^2\en_{H_b}(u).         \tag{11}
-\]
+It is bounded below for $|t-v|\le1$. Partition $J_k$ into unit
+intervals, compare the two averages on each by Jensen, and average
+these inequalities. All the resulting unit squares have disjoint
+interiors in the original product, as $n,k$ and the subinterval vary.
+This proves (15).
 
-\hd{A positive energy lower bound.}
-At a fixed level all the half-planes in (11) have disjoint interiors.
-The patches in (10) have bounded overlap. There are four per parent
-and their angular projections lie in that parent enlarged by $2r$ at
-either end. The parents have equal length and disjoint interiors.
-For an edge $I\to J$ insert the two bank averages between $A_I$ and
-$A_J$ and use $(a+b+c)^2\le3(a^2+b^2+c^2)$. Summing (10) and (11)
-over the edges at level $n$ gives
+\hd{Comparing the two axes.}
+Set $a_k=X_{0,k}$ and $m_k=\int_k^{k+1}f(2^t)\dc t$.
+For a sequence $z$ define
 \[
-       \sum_{I\to J}|A_I-A_J|^2\le C(n+1)^2\en(u).
+  (Tz)_k=2^{-k}\!\!\sum_{j=2^k}^{2^{k+1}-1}\!\! z_j,\qquad
+  (Wz)_k=\!\!\sum_{j=2^k}^{2^{k+1}-1}\!\!
+                          \log_2(1+1/j)\,z_j .
 \]
-With $a_n=2^{-n}\sum_{I\in\mathcal I_n}A_I$ this implies
+Both matrices have nonnegative rows summing to one and disjoint row
+supports. We show
 \[
- |a_{n+1}-a_n|\le C(n+1)2^{-(n+1)/2}\en(u)^{1/2}
+               \|a-Tm\|_2+\|m-Wa\|_2\le C\sqrt Q.                  \tag{16}
 \]
-by Cauchy--Schwarz over the $2^{n+1}$ pairs. Here every parent occurs
-twice and every child once. No overlap estimate across levels is used.
+For the first term compare $f(2^{-t})$ with $f(-2^{-t})$ in mean
+on $J_k$ by the preceding unit-square argument at zero. Compare the
+latter mean to that of $f(-2^t)$ on $J_k$ by the negative gap term,
+since the coordinates are $\mp t\log 2$. Compare finally with $f(2^t)$
+by the same unit-square argument at positive scales. The last mean is
+$(Tm)_k$. The product sets have bounded overlap within each comparison.
 
-The averaging rectangles
-eventually miss the compact support. Otherwise a subsequence of base
-points would converge on $S_E$ over a point of $E$ at radius one.
-There is no such point in the base or on a bank, and an open
-half-plane interior is disjoint from the base. Thus $a_n=0$ eventually.
-Summing the last bound yields $|a_0|^2\le C\en(u)$.
+For the second term, split the mean $m_k$ at the integers in the
+$x$ coordinate. The weights are $\log_2(1+1/j)$ and the normalised
+densities on $(j,j+1)$ are bounded by an absolute constant. By the
+base term and Jensen we can replace these means by $X_{j,0}$ at total
+squared cost at most $C Q$, since $X_{j,0}$ also uses a bounded density
+on that interval.
 
-The closure of the initial averaging rectangle is compact in the
-base. If $S_E$ were the plane, cutoffs equal to one on this compact
-set could have arbitrarily small energy, a contradiction. The
-noncompact simply connected surface $S_E$ is therefore of disc type.
+It remains to compare the weighted bottom and left means of the grid
+in (15) at scale $N=2^k$. On the lattice square $[0,2N]^2$ use the
+union of the rectangles $[N,2N]\times[0,2N]$ and
+$[0,2N]\times[N,2N]$. The squared difference of the two means is at
+most a constant times the sum of squared edge differences there.
+Indeed from the bottom average up each column over heights $N$ to
+$2N$. The squared cost on a column is at most $2N$ times its vertical
+edge energy by Cauchy--Schwarz, and each column weight is at most
+$C/N$. Replace the resulting weighted mean on the overlap square
+$[N,2N]^2$ by its uniform mean by comparing the two weightings along
+each row. The squared cost on each row is at most $N$ times its
+horizontal edge energy, and the row weights are $1/(N+1)$. Starting from the left gives
+the same estimate with coordinates reversed. The regions have bounded
+overlap over dyadic $N$, proving (16).
+
+Finally $\|T\|_{\ell^2\to\ell^2}\le 1/\sqrt2$ and
+$\|W\|_{\ell^2\to\ell^2}\le1$ by their disjoint row supports and
+the largest squared row norms. Hence
+\[
+       (1-1/\sqrt2)\|m\|_2
+          \le \|m-Wa\|_2+\|W(a-Tm)\|_2\le C\sqrt Q .
+\]
+In particular $|m_0|^2\le C Q$. Transferred to the circle, this mean
+has bounded density on a fixed arc. Its difference from the full mean
+is controlled by the circle seminorm. This proves the proposition by
+\mc{me}.
 \end{proof}
 
-This example concerns the prescribed logarithmic attachments.
-A classification of all sets giving plane type by this prescription
-is beyond the scope of the example.
 
+\subsection{Adding directions can change disc type to plane type}
+In contrast, replace the nonnegative integers by all of $\mathbb Z$,
+retaining $\infty$. The resulting surface has plane type by [10,
+no.~113, p.~164], where the spacings are all one. Here is a direct
+verification.
+
+In the upper half-plane model divide the base into
+half-strips $n<\Re z<n+1$ and attach the logarithmic end
+over each unit interval. After translation take $n=0$. The map
+$\zeta=-\cos\pi z$ sends the half-strip conformally onto the upper
+half-plane, with the base interval going to $(-1,1)$. Then
+\[
+               v=\log\frac{1+\zeta}{1-\zeta}
+\]
+maps it onto $0<\Im v<\pi$. On the bottom edge $v=2\log\tan(\pi x/2)$.
+The coordinate on the end there is $\log(x/(1-x))$. The change of real
+coordinates is bi-Lipschitz by differentiation. Extend it into the
+lower half-plane keeping imaginary parts fixed. This gives a uniform
+quasiconformal map of the joined piece onto $\Im v<\pi$.
+
+The two vertical edges at height $y>0$ now have coordinates
+$\pm 2\log\tanh(\pi y/2)+i\pi$. The conformal map
+\[
+                     v\longmapsto 1-\frac i\pi\log(v-i\pi),
+              \qquad -\pi<\arg(v-i\pi)<0 ,
+\]
+sends the joined piece to a full vertical strip of width one. At equal
+original heights the two boundary heights agree. Translating the
+result to every strip yields a quasiconformal map onto the plane,
+since the boundary parametrisations match and every interior point
+has a neighbourhood meeting at most two strips. Section~\ref{svol}
+transfers this conclusion to $S_E$.
+
+Thus a compact subset of a plane-type set can give disc type.
+This rules out any characterisation by the vanishing of a monotone
+set capacity.
 
 \medskip
 \par\phantomsection\addcontentsline{toc}{section}{References}\noindent{\large\bfseries\color{ink}References}\par\nobreak\smallskip
-{\small
+{\footnotesize\linespread{1.02}\selectfont\setlength{\parskip}{2pt}
 \refitem{[1]}{W. Gross, \"Uber die Singularit\"aten analytischer Funktionen, \emph{Monatsh. Math. Phys.} \textbf{29} (1918), 3--47.}
 \refitem{[2]}{Z. Kuramochi, \href{https://eprints.lib.hokudai.ac.jp/repo/huscap/all/56040/JFSHIU_17_N3-4_084-095.pdf\#page=3}{An inverse theorem of Gross's star theorem}, \emph{J. Fac. Sci. Hokkaido Univ. Ser. I Math.} \textbf{17} (1963), 84--95.}
 \refitem{[3]}{Y. Nagasaka, \href{https://doi.org/10.14492/hokmj/1381758558}{A counter example of Gross' star theorem}, \emph{Hokkaido Math. J.} \textbf{6} (1977), 1--9.}
@@ -1262,5 +1812,6 @@ is beyond the scope of the example.
 \refitem{[7]}{S. N. Mergelyan, Uniform approximations to functions of a complex variable, \emph{Uspekhi Mat. Nauk} \textbf{7}, no.~2 (1952), 31--122.}
 \refitem{[8]}{K. Stephenson, \href{https://doi.org/10.1007/BFb0081266}{Concerning the Gross star theorem}, in \emph{Complex Analysis (Joensuu, 1987)}, Lecture Notes in Math. \textbf{1351}, Springer, 1988, 328--338.}
 \refitem{[9]}{J. Garnett, \href{https://msp.org/pjm/1968/26-3/pjm-v26-n3-p06-s.pdf\#page=2}{On a theorem of Mergelyan}, \emph{Pacific J. Math.} \textbf{26} (1968), 461--467.}
+\refitem{[10]}{L. I. Volkovyskii, \href{https://www.math.purdue.edu/~eremenko/dvi/volkovyski.pdf\#page=67}{Investigations on the type problem for a simply connected Riemann surface} (Russian), \emph{Trudy Mat. Inst. Steklov.} \textbf{34} (1950), 3--171. See nos.~45 and 113--114, especially \href{https://www.math.purdue.edu/~eremenko/dvi/volkovyski.pdf\#page=162}{p.~165}.}
 }
 \end{document}

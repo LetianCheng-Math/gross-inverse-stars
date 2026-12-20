@@ -30,7 +30,7 @@ def footer(width, height, number, count):
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
-        for _ in range(2):
+        for _ in range(3):
             subprocess.run(["pdflatex", "-interaction=nonstopmode",
                             "-halt-on-error", "-output-directory=" + tmp,
                             "paper.tex"], cwd=ROOT, check=True)
