@@ -53,7 +53,7 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{5pt}
 \begin{center}
-{\small\bfseries\color{teal} COMPLEX ANALYSIS\qquad / \qquad RESEARCH DRAFT \quad / \quad REVISION 3\par}
+{\small\bfseries\color{teal} COMPLEX ANALYSIS\qquad / \qquad RESEARCH DRAFT \quad / \quad REVISION 4\par}
 \vspace{7pt}
 {\fontsize{22}{26}\selectfont\bfseries\color{ink}The inverse problem for Gross's star theorem\par}
 \vspace{7pt}
@@ -73,8 +73,14 @@ the possible radial domains by a logarithmic capacity condition on a
 Riemann parameter disc. A single locally univalent entire function can
 realise any countable family of admissible proper domains at selected
 inverse germs. For Stephenson's fixed logarithmic attachments
-we give a criterion in terms of the complementary arcs, estimate the
-conformal radius, and obtain a sharp series test for symmetric Cantor sets.
+we characterise plane type by divergence of a Cauchy return series
+in the gap endpoints. We estimate the conformal radius by a trace
+energy and, under a one-sided mass bound, by a series in the covering
+numbers. For every prescribed sequence of gap lengths we determine
+when all arrangements give plane type. The same series decides the
+type almost surely for a uniform random ordering. For one list giving
+only polar sets, plane type is topologically generic while disc type
+has probability one.
 
 \section{Introduction}
 Let $f:S\to\widehat\C$ be nonconstant and meromorphic on a connected
@@ -185,8 +191,11 @@ as well. For a closed set $E$ of directions take the star with finite
 radii one on $E$ and no other exceptional directions. At the two sides
 of each exterior sector Stephenson [8, pp.~337--338] attaches specified
 halves of logarithmic covering surfaces. He asked which sets give plane
-type. Write $S_E$ for this surface, described precisely in
-Section~\ref{sfixed}. For $E=\varnothing$ take the plane.
+type. Write $S_E$ for the surface with this star and one attachment
+per incident bank. Section~\ref{sfixed} explains the conventions for
+isolated points and sets with interior, including the degenerate
+case $E=\T$ if one cuts only the listed rays. For $E=\varnothing$
+take the plane.
 
 Each gap $I=(a,a+h)$ of the circle carries the parametrisation
 \[
@@ -233,6 +242,35 @@ The constants are absolute. In particular the fixed surface is of
 plane type exactly when this series diverges.
 \end{main}
 
+Two further criteria clarify what can be read from the set itself.
+In \mc{mg} one jumps from a gap to its complementary arc by adding
+a Cauchy variable in a logarithmic coordinate. Plane type is equivalent
+to infinite expected visits to a fixed subarc. This works for every
+proper closed set with at least two points. In \mc{mh}, write $N_k$
+for the number of angular balls of radius $2^{-k}$ needed to cover $E$.
+If a probability on $E$ gives each such ball mass $O(1/N_k)$, then
+\[
+             1+\log\rho_E\asymp\sum_{k\ge0}\frac1{(k+1)N_k}.
+\]
+One direction holds for all compact sets. Corollary~\ref{variable}
+allows arbitrarily many children at each generation with no uniform
+separation. These results are proved in Sections~\ref{sreturn}
+and~\ref{scover}.
+
+Finally fix any sequence of gap lengths $d_i>0$ summing to $2\pi$
+and vary their order. Theorems~\ref{mi} and~\ref{mj} show that
+\[
+  \inf_{\mathrm{orders}}(1+\log\rho_E)
+     \ \asymp\ \mathbb E(1+\log\rho_E)
+     \ \asymp\ \sum_{k\ge0}
+        \frac{2^{-k}}{(k+1)\sum_i\min(d_i,2^{-k})},
+\]
+where independent uniform labels determine the random order.
+For one list giving only polar sets, plane type holds on a dense
+$G_\delta$ of probability zero. Even perfect polar sets whose
+angular neighbourhoods have equal lengths at \emph{every} radius
+can give opposite types.
+
 \subsection{Context and proof strategy}
 Kuramochi [2, pp.~84--85] realised separated unions of closed null sets on
 planar surfaces with null boundary and asked what happens on the plane.
@@ -245,7 +283,7 @@ Nadi. Ferudun [5] obtained a compact subset of positive finite measure for
 the gauge $t(\log\log(e^e/t))^q$ for each $q>1$.
 Corollary~\ref{gauge} below includes $q=1$ and controls the full exceptional set.
 
-We first prove the criterion. Finite-energy measures on the boundary
+We first prove \mc{mb}. Finite-energy measures on the boundary
 supply access curves, and radial continuation forces a straight side at
 their endpoints. Conversely we attach a half-plane to every side. An
 Evans potential prescribes a boundary height, and an approximation lemma
@@ -263,7 +301,7 @@ $F^{(e)}$ [10, nos.~45, 113--114]. His one-sided criterion already
 gives the divergent direction of \mc{mf} via that comparison.
 His countable example already gives the obstruction to sufficiency of
 polarity in the earlier model. Section~\ref{scount} gives an independent
-proof of the example. Our general test and the converse series estimate
+proof of the example. Our general tests and the converse series estimate
 do not use either result.
 
 Except in the simultaneous construction we translate the centre to
@@ -1151,14 +1189,17 @@ ray. The two banks incident to an isolated direction use separate
 attachments. This applies also to the two ends of a single gap of
 length $2\pi$. The tips themselves are omitted.
 
-For nowhere dense $E$ this describes the slit construction of [8,
+We count a left and a right incidence separately, and use the bank
+of the base that borders the indicated gap. Equivalently the retained
+half-cover must project locally to the other side of that bank. This
+makes explicit the side convention in the slit description, even if
+there is no open base sheet on the other side. With directions read
+cyclically, for nowhere dense $E$ this describes the slit construction of [8,
 pp.~337--338]. The gap endpoints are dense in $E$, and beyond radius
 one an open sector can border an omitted ray only at a gap endpoint.
-For general closed $E$ we specify the convention explicitly by the star
-$\Om_E$ above. If $E$ contains an arc, this retains the prescribed missing
-directions also in the interior of the arc. An endpoint list by itself
-would lose that information. No set of positive length can give plane
-type with the prescribed star, by Gross's theorem.
+For closed sets with interior we use $\Om_E$ throughout.
+No set of positive length can give plane type with this star, by
+Gross's theorem.
 
 Seam charts are as in Section~\ref{sglue}. The surface is simply
 connected. First retract the half-planes vertically to their banks.
@@ -1169,6 +1210,34 @@ and for $s>0$ takes the result into the star, which contracts radially.
 The projection is locally univalent and the star at the base origin is
 exactly $\Om_E$. A radius to $E$ has no endpoint in the base or on a
 bank, and no interior point of an attachment is a limit of base points.
+
+For a singleton $\{\xi\}$ the projection is simply
+$\xi(1-e^z)$ on the plane. The strip $|\Im z|<\pi$ gives the slit
+base and the adjacent half-planes give the two attachments.
+
+\hd{If only the listed rays are cut.}
+There is a minor distinction in reading [8, p.~337] for sets with
+interior. For nonempty proper closed $E$, the closure of the list of
+endpoints is $\partial E$, since points outside $E$ approaching its
+boundary must pass a gap endpoint on their way to that boundary.
+Taking the interior of the sheet cut along just the listed rays
+therefore starts with $\Om_{\partial E}$. Attaching as before only at
+the incidences of the original gaps leaves a free side of every
+additional sector over $\operatorname{int} E$. This variant still
+has disc type when $\operatorname{int} E\ne\varnothing$.
+
+Indeed it contracts by the same deformation. Inside one such sector
+take a rectangle $1<x<2$, $0<y<\delta$ in logarithmic coordinates,
+with $y=0$ on the free side. No sequence from the rectangle approaching
+that side over $5/4\le x\le7/4$ converges on the surface, by the seam
+charts, even if there is an attachment at the opposite bank.
+A compactly supported cutoff equal to one on this horizontal segment
+at $y=\delta/2$ thus costs at least $1/\delta$ in energy by vertical
+Cauchy--Schwarz. This excludes plane type. Hence the two readings
+agree on type for all nonempty proper closed sets. For $E=\T$ there
+are no endpoints at all. Literally cutting no rays gives the plane,
+whereas the prescribed star gives the disc. The radius estimates below
+refer only to the prescribed star.
 
 \subsection{Flattening a gap uniformly}\label{sflatten}
 Let $P_I$ denote the open sector with its two banks and both attached
@@ -1279,7 +1348,10 @@ invertible derivative there, so its modulus is comparable to the
 squared distance to the midpoint. The derivative of the square root
 cancels the simple zero of the first derivative. Thus the two stretches
 of the composite stay bounded above and below locally, also at this
-point. The radial correction is locally bi-Lipschitz there since
+point. More explicitly, integrate the derivative bound on small
+convex half-neighbourhoods in the source and the inverse bound on
+such half-neighbourhoods in the target, extending to the boundary by
+continuity. The radial correction is locally bi-Lipschitz there since
 $b(r)\asymp r$ near zero and $rb'/b\asymp1$.
 \end{proof}
 
@@ -1461,7 +1533,8 @@ intervals at stage $n$. Write $d(\theta)$ for angular distance to $E$.
 In Volkovyskii's notation [10, no.~45, Theorem~17], $d_m$ is the
 largest remaining interval after removing the $m$ largest gaps.
 Here $d_{2^n}=\ell_n$. Taking indices $2^{2j}$ satisfies his spacing
-condition (19) since $\ell_{n+2}\le\ell_n/16$. With
+condition (19), since $\ell_{n+2}\le\ell_n/16$ implies
+$\tan(\ell_{n+2}/2)\le\tan(\ell_n/2)/16$ and $\log16>2$. With
 $u_n=\log(1/\ell_n)$ his series (20) becomes
 $\sum_j 4^{-j}\log(u_{2j+2}/u_{2j})$ up to a constant factor.
 Grouping consecutive increments of $\log u_n$ shows that this
@@ -1800,6 +1873,749 @@ Thus a compact subset of a plane-type set can give disc type.
 This rules out any characterisation by the vanishing of a monotone
 set capacity.
 
+
+\section{A return series in the endpoints}\label{sreturn}
+
+The next test uses one real integral at each step. It involves
+neither minimisation nor matrix inversion. Let $E$ be a proper
+closed set with at least two points. For each gap $I$ with initial
+and final endpoints $\alpha,\beta$ put
+\[
+           \lambda_I(z)=\log\frac{|z-\alpha|}{|z-\beta|}.
+\]
+It runs through $\R$ on $I$ and in reverse on the other open arc.
+Denote the inverse branches on the gap and on the other arc by
+$z_I$ and $\eta_I$, respectively. Extend functions on the gaps by
+zero on $E$. For nonnegative Borel functions put
+\[
+      (P f)(x)=\int_{\R} f\big(\eta_I(\lambda_I(x)+s)\big)
+                     \frac{\dc s}{\pi^2+s^2},\qquad x\in I .         \tag{17}
+\]
+Thus a step changes arcs by a Cauchy displacement in the logarithmic
+coordinate. Landing in $E$ terminates the walk.
+
+\begin{main}[Return series]\label{mg}
+Fix any gap $I_0$, any nondegenerate closed subarc $J$ in its interior
+and any $x\in I_0$. Then
+\[
+       S_E\text{ has plane type}
+             \quad\Longleftrightarrow\quad
+       \sum_{n=0}^\infty (P^n{\bf1}_J)(x)=\infty.                   \tag{18}
+\]
+In particular the test has the same answer for every such choice.
+\end{main}
+
+For a null set the kernel has mass one, since $\eta_I$ is a smooth
+diffeomorphism onto its arc. The series counts expected visits to $J$.
+There is a classical precedent for Cauchy jumps in type problems.
+Doyle [11] relates the type of a covering of a finitely punctured
+sphere to a walk on its Speiser graph with approximately Cauchy
+steps. Here the state space is a union of open arcs, possibly
+countably many, and the density in (17) is exact for an auxiliary
+surface. We give a proof using ordinary Green functions.
+
+\subsection{One gap and the whole disc}
+Denote by $V_E$ the disc with a lower half-plane attached
+along every gap in the coordinate $\lambda_I$ of Section~\ref{svol},
+including the seam. We use this definition also for sets of positive
+length. The comparison of that section applies verbatim, since it uses
+only the gap lengths. Thus $V_E$ has the same type as $S_E$. Its
+conformal radius $\rho_V$ is measured in the base coordinate.
+No absolute comparison of radii via that map is needed for a gap of
+length close to $2\pi$.
+
+The open subdomain $O_I$ consisting of the disc, $I$ and its attached
+half-plane has a simple uniformisation. Rotate the
+fractional linear map $(w-\alpha)/(w-\beta)$ by a unimodular constant
+so that $I$ goes to the positive ray. The disc goes to the upper
+half-plane, by orientation. Taking the logarithm on the disc and
+continuing by the attachment coordinate gives
+\[
+        L_I:O_I\longrightarrow\{\Im v<\pi\},\qquad L_I|_I=\lambda_I .
+\]
+The upper boundary line represents the other arc via $\eta_I$.
+Hence the Poisson integral of boundary values at $x\in I$ is (17).
+
+\begin{lem}\label{renew}
+Let $\nu$ be either the unit mass at the origin or normalised length
+in the coordinate $\lambda_{I_0}$ on $J$. Write $U$ for its Green
+potential on $V_E$, with pole kernel $-\log|w-w'|+O(1)$ in local
+coordinates. Set $U\equiv\infty$ in plane type. For $x\in I$ let
+$b(x)$ be the Green potential in $O_I$ of the restriction of $\nu$
+to $O_I$. Then, on the gaps,
+\[
+                   U=\sum_{n\ge0}P^n b .                            \tag{19}
+\]
+\end{lem}
+
+\begin{proof}
+In disc type, domain monotonicity gives $U\ge U_{O_I}$, where
+$U_{O_I}$ is the potential defining $b$. The difference is
+nonnegative and harmonic in $O_I$. Its boundary values along all other
+gaps are $U$, since $U_{O_I}$ tends to zero there. Potentials of the
+arc measure are continuous, including at its endpoints, by uniform
+local integrability of the logarithm against bounded line density.
+A nonnegative harmonic function dominates the Poisson integral of
+those boundary values, taken as zero elsewhere. This follows by
+mapping to a disc and applying Fatou's lemma to concentric circles.
+Thus $U\ge b+PU$ on the gaps. Iteration bounds the series by $U$.
+
+For the other direction exhaust $V_E$ by concentric discs in a
+uniformising coordinate, large enough to contain the source in their
+interiors. Write $U_R$ for the corresponding potentials extended by
+zero, and $K_R$ for the intersection of the closed exhausting disc
+with the seams. This is compact in the union of the gaps, by the
+same chart argument as in Lemma~\ref{traces}. It lies in compact
+subarcs of finitely many gaps. The restrictions of $U_R$ to the seams
+are bounded.
+
+In $O_I$, $U_R-U_{O_I}$ is subharmonic. The sources cancel inside
+and extension of a nonnegative potential by zero across the regular
+outer boundary adds a nonnegative distributional Laplacian.
+Its boundary values on the line are $U_R$ on other gaps and zero
+on $E$ away from the two endpoints. There is no additional term
+at infinity. Indeed $U_R$ vanishes near missing points by compact
+support, and also as $|L_I|\to\infty$ in $O_I$, since escape there
+approaches a missing endpoint or goes to infinity in the attached
+half-plane. The maximum principle against the nonnegative Poisson
+extension, first on large half-discs, gives on the seams
+\[
+                  U_R\le {\bf1}_{K_R}(b+P U_R).
+\]
+For nonempty $K_R$, $\sup_{K_R}P{\bf1}_{K_R}<1$. On each of the
+finitely many contributing gaps the other arc has an open subarc
+disjoint from $K_R$ near an endpoint. Its Poisson mass is bounded
+below on the compact part of the starting gap. Thus iteration with
+$\mathbf{1}_{K_R}P$ has a remainder tending uniformly to zero for this
+fixed $R$. Dropping the restrictions in all positive terms gives
+$U_R\le\sum P^n b$. On letting the discs exhaust the uniformising
+domain, $U_R$ increases to $U$ by the disc Green formula, also in
+the plane where the limit is infinite.
+\end{proof}
+
+\begin{proof}[Proof of \mc{mg}]
+Use the arc measure. Put $q={\bf1}_J$, $[a,b_0]=\lambda_{I_0}(J)$.
+The local potential vanishes on all other gaps and on $I_0$ equals
+\[
+ b(z_{I_0}(t))=
+  \frac{1}{2(b_0-a)}\int_a^{b_0}
+              \log\left(1+\frac{4\pi^2}{(t-u)^2}\right)\dc u
+       \asymp_J \frac1{1+t^2}.
+\]
+This is the image formula for the half-plane. The estimate follows
+from continuity and positivity on compact intervals and the decay
+of the integrand at infinity. In particular $b\ge c q$.
+
+With just one gap, $P=0$ and $V_E=O_I$ has disc type. When there are at least two gaps, take
+a nondegenerate compact subarc $K$ of a second gap. The Cauchy
+density gives $P{\bf1}_K(z_{I_0}(t))\ge c'/(1+t^2)$, since
+$\lambda_{I_0}(K)$ is a fixed finite interval of positive length.
+Similarly $\inf_K Pq>0$. Hence $b\le C P^2q$ everywhere, with constants
+allowed to depend on the chosen arcs. By (19) the two series diverge
+together at $x$. The potential of the arc measure is finite there in
+disc type, including on $J$ itself. This proves (18).
+\end{proof}
+
+\begin{cor}\label{vexact}
+For the unit mass at $0$, set $a_I=L_I(0)$ and
+\[
+       b(z_I(t))=\log\left|\frac{t-\overline{a_I}-2\pi i}{t-a_I}\right|.
+\]
+Then $\log\rho_V=\sum_{n\ge0} m(P^n b)$, allowing infinity.
+\end{cor}
+\begin{proof}
+The formula for $b$ is reflection in $\Im v=\pi$. Take the exhausting
+discs in Lemma~\ref{renew} centred at the pole and of radius $R$
+in the uniformising coordinate $\Phi$. On the base,
+$U_R(w)+\log|w|$ is subharmonic with removable singularity at zero
+and value $\log(R/|\Phi'(0)|)$ there. Its circular mean at radius one
+is $m(U_R)$, since the extended function $U_R$ vanishes near $E$.
+Thus $\log\rho_V\le m(U)$ by monotone convergence. In disc type
+$U(w)+\log|w|$ is nonnegative harmonic in the base by domain
+monotonicity. Apply Fatou's lemma on circles tending to radius one
+to obtain $m(U)\le\log\rho_V$. Now use (19).
+\end{proof}
+
+\hd{Two checks.}
+For a single gap of length $h<2\pi$ the walk terminates immediately.
+In this case $V_E=O_I$, and direct differentiation gives
+$\Im L_I(0)=\pi-h/2$ and $|L_I'(0)|=2\sin(h/2)$. Hence
+$\rho_V=h/(2\sin(h/2))$. At the other extreme let $E$ consist
+of two points. There are two gaps with opposite logarithmic
+coordinates. On returning to the initial gap after $2n$ steps the
+coordinate is the initial one plus a centred Cauchy variable of
+scale $2n\pi$, by symmetry and the characteristic function
+$e^{-\pi|\xi|}$ of a single step. The probability of being on $J$
+is comparable to $1/n$ for large $n$, in agreement with plane type.
+
+\begin{cor}\label{quasisym}
+Every quasisymmetric homeomorphism of the circle preserves the
+type in \mc{me}.
+\end{cor}
+\begin{proof}
+After a reflection suppose the map preserves orientation. Take a
+quasiconformal extension to the disc [12] and reflect it to the
+sphere. For each gap conjugate the sphere map by the two rotated
+fractional linear maps for the source and target gaps. The result
+fixes $0,\infty$ and preserves both real rays and the upper half-plane.
+Lift through the exponential, choosing the lift preserving the real
+axis. It takes the lower half-plane to itself with the same distortion
+bound, and on $0<\Im v<\pi$ gives exactly the original disc map in
+the $L_I$ coordinates. These extensions therefore give one
+quasiconformal map of the surfaces $V_E$ with no gluing required at
+$E$. Section~\ref{svol} transfers the conclusion. The empty set,
+singletons and the full circle follow directly.
+\end{proof}
+
+
+\section{A geometric criterion beyond symmetric sets}\label{scover}
+
+Use angular distance, closed balls and $r_k=2^{-k}$ for $k\ge0$.
+Let $N_k$ be the least number of balls of radius $r_k$ centred
+in $E$ needed to cover $E$. Put
+\[
+                    W(E)=\sum_{k\ge0}\frac{1}{(k+1)N_k}.
+\]
+\begin{main}[Covering numbers]\label{mh}
+For every nonempty compact $E\subset\T$,
+\[
+                      W(E)\le C(1+\log\rho_E).                      \tag{20}
+\]
+Suppose in addition that there is a probability $\mu$ on $E$ such that
+\[
+         \mu(B(x,r_k))\le A/N_k\qquad(x\in E,\ k\ge0).              \tag{21}
+\]
+Then
+\[
+  1+\log\rho_E\ \asymp_A\ W(E)\ \asymp_A\
+    \inf_{\nu\in\mathcal P(E)}
+      \iint\log\!\left(1+\log\frac4{|\zeta-\eta|}\right)
+                  \dc\nu(\zeta)\dc\nu(\eta).                       \tag{22}
+\]
+In particular, under (21) the surface is of plane type exactly when
+$W(E)$ diverges.
+\end{main}
+
+Only a one-sided mass estimate is required. It is imposed on a single
+measure at all scales. In Section~\ref{scount} every probability on
+either countable set has infinite energy for the kernel in (22), yet
+the types differ. An unrestricted energy equivalence would be false.
+
+\subsection{A bound for all sets}
+\begin{proof}[Proof of (20)]
+Write $d$ for distance to $E$. The length of $\{d\le r_k\}$ is at most
+$4N_k r_k$ by enlargement of a cover. Also at most $C N_k$ gaps have
+length at least $r_k$, since their initial endpoints are separated
+by $r_k$. For $v$ as in the proof of (13), the same disc and radial
+half-plane extensions therefore give
+\[
+       \QQ_E(v(d))\le C\sum_{k\ge0}N_k\int_{r_{k+1}}^{r_k}
+                 s(1+\log(1/s))|v'(s)|^2\dc s .
+\]
+Indeed at $r_{k+1}<s\le r_k$ the disc uses length at most $8N_k s$,
+and only gaps of length at least $2s$ contribute, with
+$\log(h/s)\le C(1+\log(1/s))$.
+
+Let $K$ be the first index with $|\{d\le r_K\}|\le\pi$. Before this
+index $1/N_k\le C r_k$, so these indices cost a bounded amount in
+$W(E)$. If there is no such $K$ this suffices. Otherwise on
+$[r_{L+1},r_K]$ for $L\ge K$ take $v'$ proportional to
+$1/(N_k s(1+\log(1/s)))$ on the indicated dyadic pieces, normalised
+so that $v$ rises from zero to one, with constant values outside.
+The integral of this reciprocal weight is comparable to
+$\sum_{k=K}^L 1/((k+1)N_k)$. The energy is bounded by a constant
+divided by that sum, and $m(v(d))\ge1/2$. Use \mc{me} and let
+$L\to\infty$.
+\end{proof}
+
+\subsection{An upper bound by transport of averages}
+\begin{proof}[Proof of the first comparison in (22)]
+It suffices to treat $W(E)<\infty$, so that $N_k\to\infty$.
+Use a test $f$ from \mc{me}. In angular coordinates, for $x\in E$
+write
+\[
+  H_k(x)=x+[r_k,2r_k],\qquad
+  B_k(x)=x+[5r_k/4,7r_k/4],\qquad
+  A_k(x)=\avg_{B_k(x)} f .
+\]
+Here and below arcs are read modulo $2\pi$. The averages vanish
+uniformly for all sufficiently large $k$, and
+$|A_0(x)-m(f)|\le C[f]_\T$ by Jensen's inequality. We estimate the
+telescoping sum of $A_k-A_{k+1}$ integrated against $\mu$.
+
+Group the indices into nonempty blocks
+\[
+          \mathcal B_j=\{k:2^j\le N_k<2^{j+1}\}=[a_j,b_j]\cap\mathbb Z .
+\]
+In one such block write $a=a_j$, $b=b_j$. Call an index occupied
+at $x$ if $H_k(x)$ meets $E$, and clear otherwise. We need only an average bound on the number of occupied
+indices.
+\[
+            \int_E \#\{k\in\mathcal B_j:H_k(x)\cap E\ne\varnothing\}
+                         \dc\mu(x)\le CA .                          \tag{23}
+\]
+Indeed cover $E$ with $N_b$ balls of radius $r_b$. For a fixed $x$
+one such ball can meet at most a bounded number of the arcs $H_k(x)$
+in the block. In the distance range $[r_b,2r_a]$ its length is at
+most $2r_b$, so the extreme positive distances differ by a factor
+at most three. Moreover $x$ must be within $3r_a$ of the ball centre.
+Any arc of length $O(r_a)$ has mass at most $CA2^{-j}$ by (21),
+by subdividing into intervals of length at most $r_a$ and choosing a
+point of $E$ in each nonempty intersection. Summing proves (23).
+
+\hd{Adjacent comparisons.}
+Keep the difference at $k=b$ and all differences with $a\le k<b$
+for which at least one of $k,k+1$ is occupied. The integral of their
+number is at most $1+CA$. For every $k$, Jensen gives
+\[
+ |A_k(x)-A_{k+1}(x)|^2
+ \le C\int_{B_k(x)}\int_{B_{k+1}(x)}
+          \frac{|f(z)-f(w)|^2}{|z-w|^2}\,|dw|\,|dz| .
+\]
+For fixed $x$ these products are disjoint. For a fixed pair $(z,w)$
+membership in any of them forces $x$ to be within $2r_a$ of $z$.
+Thus the integral of the sum of squares over the block is at most
+$CA2^{-j}[f]_\T^2$. By Cauchy--Schwarz on the product of $\mu$ and
+counting measure, the kept differences cost at most
+$CA2^{-j/2}[f]_\T$ in integrated absolute value, summable in $j$.
+We may take $A\ge1$.
+
+\hd{Crossing many scales inside one gap.}
+The remaining terms telescope along maximal runs $p,\ldots,q$ of
+clear indices within the block. The whole arc $x+[r_q,2r_p]$ lies
+in one gap $I$. On both middle intervals $B_k(x)$, $k=p,q$,
+the nearer endpoint is at distance between $r_k/4$ and $2r_k$
+along the gap, since $x\in E$. The derivative of the line coordinate
+$\gamma_I^{-1}$ is comparable to the reciprocal of that distance.
+The transported averages thus have bounded densities and support
+lengths. Their separation is at most $C(1+q-p)$, since at
+$x+s$ between the two middle intervals the distance to each end
+is at least $c s$, using $r_q\le4s/5$ and $2r_p\ge8s/7$.
+Integrate $C/s$ and apply Lemma~\ref{logchain} to get
+\[
+     |A_p(x)-A_q(x)|\le C\sqrt{D_j}\,[f\circ\gamma_I]_\R,\qquad
+           D_j=1+\log(1+b_j-a_j).
+\]
+
+For fixed $x$ a gap can occur in only one run of this block, since
+cutting the circle at $x\in E$ leaves each gap an interval. For
+a given gap to occur, $x$ has to be within $2r_a$ of its initial
+endpoint, of mass cost at most $CA2^{-j}$. The gap has length at
+least $r_b$. The collection $\mathcal G_j$ of gaps of at least this
+length has cardinality at most $C2^j$ by separation. Consequently
+the total cost of the runs, summed over blocks after integration,
+is bounded by
+\[
+            CA\sum_I [f\circ\gamma_I]_\R\, c_I,\qquad
+            c_I=\sum_{j:I\in\mathcal G_j}2^{-j}\sqrt{D_j}.
+\]
+A gap may recur in arbitrarily many blocks. To control this multiplicity,
+use $|\mathcal G_j\cap\mathcal G_l|\le C2^{\min(j,l)}$ to obtain
+\[
+ \sum_I c_I^2\le C\sum_{j,l}2^{-|j-l|/2}
+       \sqrt{2^{-j}D_j}\sqrt{2^{-l}D_l}
+       \le C\sum_j2^{-j}D_j .
+\]
+The last inequality follows from $2uv\le u^2+v^2$. Finally
+\[
+  \sum_j2^{-j}D_j\le C\sum_j2^{-j}\sum_{k=0}^{b_j}\frac1{k+1}
+          \le C W(E).
+\]
+Indeed the sum of $2^{-j}$ over blocks ending at or after $k$
+is at most twice the weight of the block containing $k$.
+Cauchy--Schwarz over gaps now bounds the integrated run cost by
+$CA\sqrt{W(E)\QQ_E(f)}$. Since $N_0$ is absolutely bounded, $W(E)$
+is bounded below. Adding the adjacent comparisons and the initial
+one gives $|m(f)|^2\le CA^2 W(E)\QQ_E(f)$. This proves the first
+comparison by \mc{me}.
+\end{proof}
+
+\begin{proof}[Proof of the second comparison in (22)]
+For two points at angular distance $d$ the kernel in (22) is comparable
+to $1+\sum_{k:r_k\ge d}1/(k+1)$, including the diagonal. For two
+independent samples from any probability on $E$, the chance of
+$d\le r_k$ is at least $1/N_{k+1}$ by partitioning into subsets of
+a cover at radius $r_{k+1}$ and summing squared masses. Subdivision
+gives $N_{k+1}\le4N_k$. On the other hand (21) bounds the same
+probability for $\mu$ by $A/N_k$. Integration proves the claim.
+\end{proof}
+
+\subsection{Arbitrary branching and non-symmetric placements}
+\begin{cor}\label{variable}
+Begin with an arc of length $\ell_0\le1/8$. At step $n$ divide
+each surviving arc of length $\ell_n$ into $m_n\ge2$ equal cells,
+and place one closed child of length
+$0<\ell_{n+1}\le\ell_n/(2m_n)$ anywhere in each cell, keeping
+siblings disjoint. Positions may vary from parent to parent.
+Set $M_0=1$, $M_{n+1}=m_n M_n$ and $U_n=1+\log(1/\ell_n)$. Then
+the limit set satisfies, with absolute constants,
+\[
+       \log\rho_E\asymp
+        \log U_0+\sum_{n\ge0}\frac{\log(U_{n+1}/U_n)}{M_{n+1}} .   \tag{24}
+\]
+There is no upper bound on $m_n$ and no lower bound on the gaps
+between children apart from disjointness.
+\end{cor}
+
+\begin{proof}
+Give each child equal conditional mass. Let $N(r)$ denote the covering
+number at radius $r$. For $\ell_{n+1}\le r<\ell_n$,
+\[
+   N(r)\le C M_n\min(m_n,\ell_n/r),\qquad
+   \mu(B(x,r))\le \frac C{M_n}\left(\frac r{\ell_n}+\frac1{m_n}\right).
+\]
+For the first bound use the children or subdivide each parent.
+For the second, the ball meets at most four disjoint parents
+and at most $2+m_n(2r/\ell_n)$ cells per parent, up to endpoints.
+These bounds imply (21) and, by covering the total mass, give
+$1/N(r)\asymp (r/\ell_n+1/m_n)/M_n$ in this range.
+
+By dyadic subdivision and $N(r/2)\le4N(r)$,
+\[
+             W(E)\asymp\int_0^1
+                    \frac{\dc r}{r(1+\log(1/r))N(r)} .
+\]
+The range $r\ge\ell_0$ contributes $\log U_0$. On the other ranges
+the terms $1/M_{n+1}$ give the series in (24), and those from
+$r/(M_n\ell_n)$ cost at most $\sum 1/M_n\le2$. The initial term
+is bounded below. Also $\log\rho_E\ge c>0$ by \mc{me}, using a
+fixed smooth bump in the middle of the exterior gap, where the
+change of line coordinate has uniform bounds in both directions.
+This proves (24) by (22).
+\end{proof}
+
+Choosing $m_n=2$ and the two extreme placements gives a second
+proof of \mc{mf} by summing the increments in (24). In particular
+the same threshold persists if siblings approach each other
+arbitrarily closely within their cells.
+
+
+\section{Rearranging a prescribed list of gaps}\label{sorder}
+
+Fix a nonincreasing sequence $d_1,d_2,\ldots>0$ of sum $2\pi$.
+A rearrangement has one gap of length $d_i$ for each label $i$
+and no other gaps. The residual compact set $E$ is null. Write
+\[
+       L(r)=\sum_i\min(d_i,r),\qquad
+       W_d=\sum_{k\ge0}\frac{r_k}{(k+1)L(r_k)} .
+\]
+The theory of rearrangements includes extremal results for
+Hausdorff and packing measures, for instance [13]. Here the quantity
+to be optimised is a conformal radius.
+
+\begin{main}[Extremal arrangement]\label{mi}
+For every such list,
+\[
+         \inf_{E\ \mathrm{a\ rearrangement}}(1+\log\rho_E)
+                         \asymp W_d.                               \tag{25}
+\]
+The upper estimate holds for a perfect rearrangement specified below
+by the same ordering of the labels for every list. In particular
+\emph{all} rearrangements give plane type if and only if $W_d=\infty$.
+\end{main}
+
+\begin{proof}
+For every arrangement the angular $r$-neighbourhood of $E$ has length
+$L(2r)$, by counting inside the gaps. It follows that
+$N(r)\asymp L(r)/r$ for $0<r\le1$. Indeed, enlarge a cover by a factor
+two for one inequality. For the other, a maximal $r$-separated
+subset gives a cover and the disjoint open balls of half that radius
+lie in the $r$-neighbourhood. Use $L(r)\le L(2r)\le2L(r)$.
+Thus (20) proves the lower estimate.
+
+For the upper estimate enumerate the points of $(0,1)$ with
+terminating binary expansion in order of increasing reduced denominator,
+breaking ties from left to right. Call them $t_i$. For each open
+interval $B\subset(0,1)$ and $n\ge1$,
+\[
+               \#\{i\le n:t_i\in B\}\ge n|B|/2-2 .
+\]
+Indeed the first $n$ points include the interior grid of mesh
+$2^{-m}$ where $2^m\le n+1<2^{m+1}$. Partial summation against the
+decreasing weights $w_i=\min(d_i,r)$ gives
+\[
+                 \sum_{t_i\in B} w_i\ge |B| L(r)/2-2r .             \tag{26}
+\]
+One may sum the counting inequality against $w_n-w_{n+1}\ge0$,
+using $\sum_n n(w_n-w_{n+1})=\sum_i w_i$.
+
+Order the gaps by the $t_i$. More precisely set
+$F(t)=\sum_{t_i<t}d_i$ on $[0,1]$ and remove all the intervals
+$(F(t_i),F(t_i)+d_i)$ from $[0,2\pi]$, identifying its endpoints.
+The residual set is perfect, since between any two gaps there is
+another gap and there is no first or last one. Push Lebesgue
+probability forward by $t\mapsto e^{iF(t)}$ to obtain $\mu$ on $E$.
+For an angular interval of length at most $2r$ not crossing the cut,
+the inverse image in the linear coordinate is an interval, possibly
+empty. The jumps in its interior have total size at most $2r$.
+By (26) its length is at most $8r/L(r)$. Splitting at the cut if
+necessary gives $\mu(B(x,r))\le16r/L(r)$. This proves (21) with an
+absolute constant. Apply \mc{mh}.
+\end{proof}
+
+\subsection{When both types occur}
+For each total order $\prec$ of the labels, start gap $i$ at
+$\sum_{j\prec i}d_j$ and again identify $0$ and $2\pi$. Denote the
+residual set by $E_\prec$. The space of orders has the topology
+of agreement on finite subsets. It is a compact metric space, since
+the order axioms are closed conditions in the countable product
+of two-point spaces of pairwise comparisons. A property is
+\emph{generic} if it holds on a dense $G_\delta$ in this space.
+
+\begin{prop}\label{generic}
+If one arrangement gives plane type, then a generic order gives a
+perfect set of plane type. If $W_d<\infty$, orders giving perfect
+sets of disc type are dense.
+\end{prop}
+\begin{proof}
+Any arrangement can be cut at a point of $E$ to give such an order,
+up to rotation, by nullity. The starting point of each labelled
+gap depends continuously on the order, since the remaining total
+length after finitely many labels can be made arbitrarily small.
+For a fixed smooth $f$ supported off $E_\prec$, its support remains in
+the same finitely many gaps for nearby orders. On each such gap the
+pulled-back functions converge in $C^1$ on a fixed compact interval
+of the line and vanish outside it. Hence $\QQ_{E_\prec}(f)$ is
+continuous there. The orders admitting a test with mean one and
+energy below $1/n$ form an open set. Their intersection over $n$
+is precisely the plane-type locus by \mc{me}.
+
+Finite permutations of the labels have dense orbits. Such a
+permutation preserves type. Indeed match the old slots with the
+new ones in order by changing their lengths linearly, with derivative
+one off the finitely many affected gaps. More explicitly integrate
+the piecewise constant slope equal to the ratio of new to old length
+on each changed gap and one elsewhere. The resulting bi-Lipschitz
+map of the circle sends one residual set to the other. Apply
+Section~\ref{smatrix}. Thus the plane-type locus, when nonempty,
+is dense. Orders with an intervening label between every pair
+and with no first or last label form a dense $G_\delta$, by inserting
+unused labels between or beyond any specified labels. They give perfect
+sets. The first assertion follows by Baire's theorem, and the second
+by permuting the arrangement of \mc{mi}.
+\end{proof}
+
+\begin{cor}\label{twotypes}
+There exist two perfect polar sets having identical multisets of
+gap lengths and identical lengths of their angular $r$-neighbourhoods
+for every $r>0$, with one surface of plane type and the other
+of disc type. In fact for
+\[
+             d_{2n-1}=d_{2n}=c e^{-n^2},\qquad
+             c=\pi\Big/\sum_{n\ge1}e^{-n^2},\quad n\ge1 ,
+\]
+every order gives a polar set, plane type is generic, and both
+types occur densely among orders giving perfect sets.
+\end{cor}
+
+\begin{proof}
+After removing the first $2n$ gaps the remaining at most $2n$
+closed arcs have total length $O(e^{-(n+1)^2})$. For any probability
+on the set, two independent samples lie in the same arc with probability
+at least $1/(2n)$. Their expected logarithmic kernel
+$\log(4/|\zeta-\eta|)$ is therefore at least $c_1 n$ for large $n$.
+This proves polarity for every order. Also $L(r_k)/r_k\ge c_2\sqrt k$
+for large $k$, by counting gaps of length at least $r_k$. Hence
+$W_d<\infty$.
+
+For a plane arrangement, lay off the successive lengths $c e^{-n^2}$
+on both sides of $1$ towards $-1$, keeping all endpoints and the
+limit point. Under the half-plane coordinate $\tan(\theta/2)$ these
+are $0,\pm a_n,\infty$, where
+\[
+            s_n=\sum_{j>n}c e^{-j^2},\qquad
+            a_n=\cot(s_n/2),\qquad a_0=0 .
+\]
+Successive lengths decrease by a factor greater than four, so
+$s_{n+1}\le s_n/4$. Convexity of the tangent gives
+$a_{n+1}\ge4a_n$ for $n\ge1$. In particular the positive-side
+spacings $a_{n+1}-a_n$ increase. Volkovyskii's symmetric
+monotone-spacing theorem [10, no.~113, Theorem~56, p.~164] gives
+plane type for $V_E$, and Section~\ref{svol} transfers it to $S_E$.
+Apply Proposition~\ref{generic}. Equality of neighbourhood lengths
+follows from the formula $L(2r)$ in the proof of \mc{mi}.
+\end{proof}
+
+
+\section{Random order and topological genericity}\label{srandom}
+
+Choose independent uniform $t_i$ in $(0,1)$ and order the labelled
+gaps by these numbers. This is the random order of Hawkes [14],
+also used in the dimension theory of complementary sets [15].
+Every finite ordering is equally likely. Almost surely the $t_i$ are
+distinct and dense, and the residual set is perfect.
+
+\begin{main}[Random rearrangement]\label{mj}
+For every list as in \mc{mi}, the random set satisfies
+\[
+         \mathbb E(1+\log\rho_E)\asymp W_d .
+\]
+If $W_d<\infty$, then for all $p\ge1$,
+\[
+          \|1+\log\rho_E\|_{L^p}\le C p^2 W_d .                    \tag{27}
+\]
+Thus the surface almost surely has disc type when $W_d<\infty$,
+and otherwise every order gives plane type.
+\end{main}
+
+In particular, for the perfect polar examples of
+Corollary~\ref{twotypes}, a generic order gives plane type while
+almost every order gives disc type. The distinction concerns the
+same space of orders and the same list of lengths.
+
+\subsection{Two bounds for the mass of a short arc}
+Use $F$ and the probability $\mu$ of the proof of \mc{mi}, now with
+random $t_i$. For $0<r\le1$ put $D=L(r)/r\ge1$. Let $H(r)$ be the
+supremum of $\mu(B)$ over arcs of length at most $6r$. Let $M_i(r)$
+be the mass of the arc of length $2r$ immediately preceding the
+initial endpoint of gap $i$ in the positive orientation.
+
+\begin{lem}\label{masses}
+For every $p\ge1$ and every label $i$,
+\[
+       \|H(r)\|_{L^p}\le C\frac{\log(2D)+p}{D},\qquad
+       \|M_i(r)\|_{L^p}\le C\frac{p}{D}.
+\]
+\end{lem}
+
+\begin{proof}
+Read the parameter interval cyclically. Almost surely $F$ is
+strictly increasing, with jumps $d_i$, and $\mu$ has no atoms.
+Preimages of angular arcs are intervals in the parameter circle,
+up to endpoints. A preimage of an arc of length at most $6r$
+can contain in its interior only jumps of total size at most $6r$.
+
+For a deterministic parameter arc $B$ of length $u$ put
+$Z_B=\sum_{l:t_l\in B}v_l$, $v_l=\min(d_l/r,1)$. Independence gives
+\[
+      \Pr(Z_B\le6)\le e^6\mathbb E e^{-Z_B}
+       =e^6\prod_l(1-u(1-e^{-v_l}))
+       \le e^{6-c uD}
+\]
+since $\sum v_l=D$ and $1-e^{-v}\ge(1-e^{-1})v$ on $[0,1]$.
+The product formula follows by bounded convergence. Conditional on
+$t_i$, the event $M_i(r)>u$ for $0<u<1$ forces this small sum on
+the open arc of length $u$ just before $t_i$, with label $i$ omitted.
+The preimage ends there because $F(t_i)$ is the initial endpoint,
+with the jump $d_i$ immediately following it.
+The omitted weight is at most one. Thus
+$\Pr(M_i(r)>u)\le C e^{-c uD}$ uniformly in $i$.
+
+For $H(r)>u$ and $u\ge 2/\lceil D\rceil$, some preimage contains
+an open arc of length $u/2$ starting on the uniform parameter grid
+of $\lceil D\rceil$ points. A union bound gives
+$\Pr(H(r)>u)\le CD e^{-c' uD}$, valid also for smaller $u$ on
+increasing $C$. Integration of the tails proves the estimates,
+splitting the latter at $C_1\log(2D)/D$ so that above that point
+$CD e^{-c'uD}\le e^{-c'uD/2}$.
+\end{proof}
+
+\subsection{Summing the costs}
+\begin{proof}[Proof of \mc{mj}]
+The lower estimate is deterministic by \mc{mi}. Assume $W_d<\infty$.
+Use the proof of \mc{mh} with blocks defined by
+$2^j\le L(r_k)/r_k<2^{j+1}$ in place of the covering numbers.
+These blocks are deterministic, contiguous and finite since the list
+is infinite. In particular $N_k\asymp2^j$ in a block by the covering estimate in Section~\ref{sorder}.
+Retain $a_j,b_j,D_j$ from that proof for these new blocks. Set
+\[
+ H_j=H(r_{a_j}),\qquad M_{ij}=M_i(r_{a_j}),\qquad
+ \mathcal G_j=\{i:d_i\ge r_{b_j}\}.
+\]
+Then $|\mathcal G_j|\le C2^j$ and $\sum_j 2^{-j}D_j\le C W_d$
+as before. The two mass bounds serve different purposes.
+
+In (23) each of the $N_{b_j}$ balls costs at most $H_j$ in mass.
+Thus the integral of the number of adjacent comparisons is at most
+$1+C2^j H_j\le C'2^j H_j$, since $N_{a_j}H_j\ge1$. The integral
+of their sum of squares is at most $C H_j[f]_\T^2$ by the same
+disjoint products. The cost for this block is therefore at most
+$C2^{j/2}H_j[f]_\T$. For a run inside gap $i$ the starting point
+$x$ lies on the preceding arc measured by $M_{ij}$. Collecting
+its contributions over all blocks and using Cauchy--Schwarz over
+gaps gives the pathwise bound
+\[
+ \begin{split}
+ |m(f)|&\le C\left(1+\sum_j2^{j/2}H_j+
+                \Big(\sum_i h_i^2\Big)^{1/2}\right)\sqrt{\QQ_E(f)},\\
+ h_i&=\sum_{j:i\in\mathcal G_j}\sqrt{D_j}\,M_{ij}.
+ \end{split}                                                       \tag{28}
+\]
+The factor in parentheses works simultaneously for all tests.
+
+By Lemma~\ref{masses} and the triangle inequality,
+\[
+ \left\|\sum_j2^{j/2}H_j\right\|_{L^{2p}}
+       \le C\sum_j2^{-j/2}(1+j+p)\le C'p .
+\]
+For the runs use the estimate at each labelled gap, avoiding the
+logarithmic loss in the supremum. No independence between blocks
+is required. The multiplicity calculation in Section~\ref{scover}
+gives
+\[
+   \left\|\sum_i h_i^2\right\|_{L^p}
+   \le\sum_i\|h_i\|_{L^{2p}}^2
+   \le C p^2\sum_i\left(\sum_{j:i\in\mathcal G_j}
+                      2^{-j}\sqrt{D_j}\right)^2
+   \le C' p^2 W_d .
+\]
+These estimates hold first for finite sums and then by monotone
+convergence. Since $W_d\ge1/(2\pi)$, (28) and \mc{me} give (27).
+
+For completeness the quantities used here are measurable. Arc masses
+are integrals of measurable indicators, and the supremum in $H$ can
+be taken over a countable dense set of starting angles by atomlessness.
+Also $\log\rho_E$ is lower semicontinuous on the order space by (11).
+Indeed, transport any fixed compactly supported smooth test on the
+surface as the order varies. On its finitely many exterior pieces use
+the rotations taking the old gaps to the new ones, in the attachment
+coordinates keeping the same half-plane points. On the base use a
+smooth change of angle equal to these rotations on disjoint collars
+of the compact parts of the seams meeting the support, and equal
+to the identity off slightly larger collars. This is obtained by
+multiplying each small rotation angle by a fixed smooth cutoff.
+The base change tends to the identity in $C^1$. It matches across
+the seams wherever the support meets them, and the rest of the
+boundary trace and a neighbourhood thereof away from those collars
+stay zero. The energies and means thus converge. Taking the supremum
+in (11) proves the assertion.
+\end{proof}
+
+\subsection{A transition for paired gaps}
+For $\alpha>0$ take the paired list
+\[
+ d_{2n-1}=d_{2n}=u_n=c_\alpha\exp(-\exp(n^\alpha)),\qquad n\ge1,
+\]
+normalised to total length $2\pi$. All its arrangements are polar,
+and the alternatives are as follows.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If $\alpha\ge1$, every arrangement gives plane type.
+\item If $0<\alpha<1$, a generic order gives plane type and almost
+every order gives disc type. Both assertions persist when restricted
+to the orders with perfect residual sets.
+\end{itemize}
+
+Indeed $u_{n+1}/u_n\to0$ by the mean value theorem, and the polarity
+argument of Corollary~\ref{twotypes} applies. For $u_{n+1}\le r<u_n$
+and $n$ large we have $L(r)/r\asymp n$, since the remaining tail has
+length $O(u_{n+1})$. Integrating over dyadic scales as in the proof
+of (24), the tail of $W_d$ is comparable to the corresponding tail of
+\[
+         \sum_n \frac1n
+          \log\frac{1+\log(1/u_{n+1})}{1+\log(1/u_n)}
+                  \asymp_\alpha \sum_n n^{\alpha-2}.
+\]
+Here the logarithmic increment is asymptotic to $(n+1)^\alpha-n^\alpha$.
+Apply Theorems~\ref{mi} and~\ref{mj}. To see that plane type is
+generic also in the convergent case, the symmetric construction in
+Corollary~\ref{twotypes} gives spacings increasing from some point
+onwards. One may move the finitely many earlier positive points
+and their reflections to make all spacings strictly increasing,
+by choosing the finitely many spacings almost equal up to a late
+point $a_N$. This works since $a_{N+1}-a_N>2a_N$ for large $N$. This finite change is
+bi-Lipschitz on the circle by piecewise linear interpolation in angle.
+Now use [10, Theorem~56] and Proposition~\ref{generic}.
+
 \medskip
 \par\phantomsection\addcontentsline{toc}{section}{References}\noindent{\large\bfseries\color{ink}References}\par\nobreak\smallskip
 {\footnotesize\linespread{1.02}\selectfont\setlength{\parskip}{2pt}
@@ -1813,5 +2629,10 @@ set capacity.
 \refitem{[8]}{K. Stephenson, \href{https://doi.org/10.1007/BFb0081266}{Concerning the Gross star theorem}, in \emph{Complex Analysis (Joensuu, 1987)}, Lecture Notes in Math. \textbf{1351}, Springer, 1988, 328--338.}
 \refitem{[9]}{J. Garnett, \href{https://msp.org/pjm/1968/26-3/pjm-v26-n3-p06-s.pdf\#page=2}{On a theorem of Mergelyan}, \emph{Pacific J. Math.} \textbf{26} (1968), 461--467.}
 \refitem{[10]}{L. I. Volkovyskii, \href{https://www.math.purdue.edu/~eremenko/dvi/volkovyski.pdf\#page=67}{Investigations on the type problem for a simply connected Riemann surface} (Russian), \emph{Trudy Mat. Inst. Steklov.} \textbf{34} (1950), 3--171. See nos.~45 and 113--114, especially \href{https://www.math.purdue.edu/~eremenko/dvi/volkovyski.pdf\#page=162}{p.~165}.}
+\refitem{[11]}{P. G. Doyle, \href{https://doi.org/10.1090/S0273-0979-1984-15315-1}{Random walk on the Speiser graph of a Riemann surface}, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{11} (1984), 371--377.}
+\refitem{[12]}{A. Beurling and L. Ahlfors, \href{https://doi.org/10.1007/BF02392360}{The boundary correspondence under quasiconformal mappings}, \emph{Acta Math.} \textbf{96} (1956), 125--142.}
+\refitem{[13]}{K. E. Hare, F. Mendivil and L. Zuberman, \href{https://doi.org/10.4153/CMB-2011-167-7}{The sizes of rearrangements of Cantor sets}, \emph{Canad. Math. Bull.} \textbf{56} (2013), 354--365.}
+\refitem{[14]}{J. Hawkes, \href{https://doi.org/10.1093/qmath/35.2.165}{Random re-orderings of intervals complementary to a linear set}, \emph{Quart. J. Math. Oxford Ser. (2)} \textbf{35} (1984), 165--172.}
+\refitem{[15]}{I. Garc\'ia, K. E. Hare and F. Mendivil, \href{https://arxiv.org/abs/1903.07800}{Almost sure Assouad-like dimensions of complementary sets}, arXiv:1903.07800, Sec.~3.}
 }
 \end{document}
